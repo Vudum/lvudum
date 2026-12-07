@@ -42,8 +42,9 @@
   }
   if (tabs.length) {
     tabs.forEach(function (t) { t.addEventListener('click', function () { filter(t.dataset.filter); }); });
+    // Personal projects show first; projects.html#academic or #all opens another tab.
     var h = location.hash.slice(1);
-    if (h === 'personal' || h === 'academic') filter(h);
+    filter(h === 'academic' || h === 'all' ? h : 'personal');
   }
 
   // Contact form (Web3Forms) with inline messages
