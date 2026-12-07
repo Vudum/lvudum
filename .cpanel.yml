@@ -1,0 +1,11 @@
+---
+# Used by cPanel > Git Version Control > "Deploy HEAD Commit".
+# Copies only the site files into public_html. Your other folders there
+# (aiscrum, vpark, nirnaya, pm-pipeline, lab, ...) and api/config.php are left alone.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html
+    - /bin/cp index.html $DEPLOYPATH/
+    - /bin/mkdir -p $DEPLOYPATH/assets $DEPLOYPATH/api
+    - /bin/cp assets/lv.jpg assets/chat.js $DEPLOYPATH/assets/
+    - /bin/cp api/chat.php api/profile.php api/config.sample.php api/.htaccess $DEPLOYPATH/api/

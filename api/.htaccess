@@ -1,0 +1,5 @@
+# Only chat.php is meant to be called from the web.
+<FilesMatch "^(config|config\.sample|profile)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

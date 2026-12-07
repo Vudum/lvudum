@@ -3,416 +3,633 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lakshminarayana Vudum — Portfolio</title>
-  <meta name="description" content="QA / Project & Program / Product professional with hands-on scripting, experience across healthcare and semiconductors (incl. GNSS). ETM grad with Graduate Certificate in Product Management." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root { --ring: 0 0 0 10px rgba(59,130,246,.15); }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,.08); }
-    .soft-card { border-radius: 1.25rem; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
-    .tag { border: 1px solid rgba(255,255,255,.2); }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-    :target { scroll-margin-top: 6rem; }
-  </style>
-
-  <!-- Social cards -->
-  <meta property="og:title" content="Lakshminarayana Vudum — Portfolio">
-  <meta property="og:description" content="QA / Project & Program / Product professional with hands-on scripting, experience across healthcare and semiconductors (incl. GNSS).">
+  <title>Lakshminarayana Vudum — Quality, Delivery & Product</title>
+  <meta name="description" content="Lakshminarayana Vudum: 15+ years in QA, release and program leadership across Apple, Intel, u-blox and GE Healthcare. Builds AI-powered products on the side. Ask the AI assistant anything about this work." />
+  <meta property="og:title" content="Lakshminarayana Vudum — Quality, Delivery & Product">
+  <meta property="og:description" content="QA, release and program leader across semiconductors, GNSS and healthcare, who also builds AI-powered products.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lvudum.com/">
   <meta property="og:image" content="https://lvudum.com/assets/lv.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0d14; --bg2:#0f1420; --card:rgba(255,255,255,.035); --card-h:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.09); --line-h:rgba(255,255,255,.18);
+      --ink:#eef1f7; --soft:#a3abbd; --mute:#6f7890;
+      --a1:#7c9cff; --a2:#c084fc; --a3:#34d399; --a4:#fbbf24;
+      --r:20px; --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    :target{scroll-margin-top:90px}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+    .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+    .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+    .grad{background:linear-gradient(100deg,var(--a1),var(--a2) 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(700px 420px at 8% -5%,rgba(124,156,255,.18),transparent 60%),
+                 radial-gradient(650px 400px at 95% 5%,rgba(192,132,252,.14),transparent 60%),
+                 radial-gradient(700px 500px at 50% 110%,rgba(52,211,153,.07),transparent 60%)}
+    .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+      background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+      background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+
+    /* NAV */
+    header{position:fixed;inset:0 0 auto;z-index:50;padding:14px 0;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+    header.scrolled{background:rgba(10,13,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+    .brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0d14;font-size:14px}
+    .links{display:flex;gap:28px;font-size:14px;color:var(--soft)}
+    .links a:hover{color:var(--ink)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;border:1px solid var(--line-h);transition:transform .15s,background .2s,border-color .2s;cursor:pointer;background:none;color:var(--ink);font-family:inherit}
+    .btn:hover{transform:translateY(-1px);background:var(--card-h)}
+    .btn.primary{background:var(--ink);color:#0a0d14;border-color:var(--ink)}
+    .btn.primary:hover{background:#fff}
+    .btn.ai{background:linear-gradient(135deg,rgba(124,156,255,.18),rgba(192,132,252,.18));border-color:rgba(160,150,255,.45)}
+    .menu-btn{display:none}
+    .mobile{display:none}
+    @media (max-width:860px){
+      .links,.nav-cta{display:none}
+      .menu-btn{display:inline-flex;padding:9px 12px}
+      .mobile.open{display:grid;gap:4px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(15,20,32,.95)}
+      .mobile a{padding:10px 12px;border-radius:10px;color:var(--soft)}
+      .mobile a:hover{background:var(--card-h);color:var(--ink)}
+    }
+
+    /* HERO */
+    .hero{padding:150px 0 70px}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--a3);box-shadow:0 0 0 4px rgba(52,211,153,.18);animation:pulse 2.4s infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(52,211,153,.04)}}
+    h1{font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:-.035em;margin:24px 0 0;font-weight:800}
+    h1 .serif{font-style:italic;font-weight:400;letter-spacing:-.01em}
+    .lede{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:600px;margin:26px 0 0}
+    .lede strong{color:var(--ink);font-weight:600}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+    .chip{font-size:12.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--soft);background:var(--card)}
+    .portrait{position:relative;border-radius:28px;padding:1px;background:linear-gradient(160deg,rgba(124,156,255,.5),rgba(192,132,252,.15) 40%,var(--line))}
+    .portrait-in{border-radius:27px;background:linear-gradient(180deg,#121828,#0c111c);padding:28px}
+    .portrait img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;filter:saturate(1.02)}
+    .now{margin-top:20px;display:grid;gap:12px}
+    .now-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+    .now-row:last-child{border:0;padding:0}
+    .now-row span:first-child{color:var(--mute)}
+    .now-row span:last-child{text-align:right}
+
+    /* STATS */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+    .stat{padding:26px 24px;border-right:1px solid var(--line)}
+    .stat:last-child{border:0}
+    .stat b{display:block;font-size:clamp(30px,3.6vw,42px);letter-spacing:-.03em;line-height:1}
+    .stat span{font-size:13px;color:var(--soft)}
+
+    /* SECTIONS */
+    section{padding:90px 0 0}
+    .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+    .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a1)}
+    h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.03em;line-height:1.05;margin:10px 0 0;font-weight:800}
+    h2 .serif{font-style:italic;font-weight:400}
+    .sec-sub{color:var(--soft);max-width:460px;margin:0}
+    .card{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:26px;transition:border-color .25s,background .25s,transform .25s}
+    .card:hover{border-color:var(--line-h);background:var(--card-h)}
+
+    /* ABOUT */
+    .about{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+    .about p{color:var(--soft);font-size:17px;margin:0 0 16px}
+    .about p strong{color:var(--ink);font-weight:600}
+    .pillars{display:grid;gap:14px}
+    .pillar{display:flex;gap:16px;align-items:flex-start}
+    .pillar i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-style:normal;font-size:19px;background:var(--card-h);border:1px solid var(--line)}
+    .pillar h3{margin:0;font-size:16px}
+    .pillar p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+
+    /* PROJECTS */
+    .tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+    .tab{font:600 13.5px Inter,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:none;color:var(--soft);cursor:pointer}
+    .tab[aria-selected=true]{background:var(--ink);color:#0a0d14}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .proj{display:flex;flex-direction:column;position:relative;overflow:hidden}
+    .proj.feature{grid-column:span 2}
+    .proj::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent,var(--a1));opacity:.8}
+    .proj-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+    .badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+    .badge.live{color:var(--a3);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+    .badge.live::before{content:"● "}
+    .proj h3{margin:0;font-size:20px;letter-spacing:-.015em}
+    .proj .hook{color:var(--soft);font-size:14.5px;margin:8px 0 0}
+    .proj ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--soft)}
+    .proj ul li::before{content:"→ ";color:var(--mute)}
+    .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
+    .stack span{font-size:11.5px;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.05);color:var(--soft)}
+    .proj-links{display:flex;gap:16px;margin-top:16px;font-size:13.5px;font-weight:600}
+    .proj-links a{color:var(--a1)}
+    .proj-links a:hover{text-decoration:underline;text-underline-offset:4px}
+    .proj[hidden]{display:none}
+
+    /* EXPERIENCE */
+    .timeline{position:relative;display:grid;gap:18px;padding-left:34px}
+    .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a1),var(--a2),transparent)}
+    .job{position:relative;display:grid;grid-template-columns:220px 1fr;gap:28px}
+    .job::before{content:"";position:absolute;left:-31px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--a1)}
+    .job .when{font-size:13px;color:var(--mute)}
+    .job .co{font-size:15px;font-weight:600;margin-top:4px}
+    .job h3{margin:0;font-size:19px;letter-spacing:-.01em}
+    .job ul{margin:12px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px;display:grid;gap:6px}
+
+    /* CREDENTIALS */
+    .creds{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+    .edu{display:grid;gap:16px}
+    .edu-row{display:flex;justify-content:space-between;gap:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+    .edu-row:last-child{border:0;padding:0}
+    .edu-row b{display:block;font-weight:600}
+    .edu-row span{font-size:13.5px;color:var(--soft)}
+    .edu-row em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+    .badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .cert{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:14px;font-weight:600}
+    .cert i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;font-style:normal;font-size:11px;font-weight:800;color:#0a0d14}
+
+    /* CONTACT */
+    .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin-bottom:90px}
+    .contact h2{margin-bottom:16px}
+    .contact .side p{color:var(--soft);margin:0 0 24px}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .full{grid-column:1/-1}
+    label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+    input,textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:15px;transition:border-color .2s,box-shadow .2s}
+    input:focus,textarea:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 4px rgba(124,156,255,.15)}
+    .invalid{border-color:#f87171!important}
+    .form-msg{font-size:14px;min-height:1.4em}
+    .form-msg.err{color:#fca5a5}.form-msg.ok{color:var(--a3)}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
+    footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    /* CHAT */
+    .chat-fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;border-radius:99px;border:1px solid rgba(160,150,255,.5);
+      background:linear-gradient(135deg,#283563,#3b2a63);color:#fff;font:600 14.5px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 40px rgba(60,60,160,.45);transition:transform .2s}
+    .chat-fab:hover{transform:translateY(-2px)}
+    .chat-fab .spark{font-size:18px}
+    .chat{position:fixed;right:22px;bottom:22px;z-index:61;width:min(400px,calc(100vw - 28px));height:min(620px,calc(100vh - 44px));display:flex;flex-direction:column;
+      border:1px solid var(--line-h);border-radius:22px;background:rgba(13,17,27,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+      box-shadow:0 30px 80px rgba(0,0,0,.6);transform-origin:bottom right;transition:transform .25s,opacity .25s}
+    .chat[hidden]{display:flex;opacity:0;transform:scale(.92) translateY(10px);pointer-events:none;visibility:hidden}
+    .chat-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+    .chat-head img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+    .chat-head b{display:block;font-size:14.5px}
+    .chat-head span{font-size:12px;color:var(--a3)}
+    .chat-x{margin-left:auto;background:none;border:0;color:var(--soft);font-size:20px;cursor:pointer;padding:4px 8px;border-radius:8px}
+    .chat-x:hover{background:var(--card-h);color:var(--ink)}
+    .msgs{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+    .msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+    .msg.bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--line);border-bottom-left-radius:6px}
+    .msg.me{align-self:flex-end;background:linear-gradient(135deg,#4f63d8,#7c4fd8);color:#fff;border-bottom-right-radius:6px}
+    .msg a{color:var(--a1);text-decoration:underline}
+    .typing{display:inline-flex;gap:4px}
+    .typing i{width:6px;height:6px;border-radius:50%;background:var(--soft);animation:blink 1.2s infinite}
+    .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+    @keyframes blink{40%{opacity:.25}}
+    .suggest{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+    .suggest button{font:500 12.5px Inter,sans-serif;padding:7px 11px;border-radius:99px;border:1px solid var(--line-h);background:none;color:var(--soft);cursor:pointer}
+    .suggest button:hover{color:var(--ink);border-color:var(--a1)}
+    .chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+    .chat-form input{flex:1;border-radius:99px;padding:11px 16px}
+    .chat-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#0a0d14;font-size:18px;cursor:pointer}
+    .chat-form button:disabled{opacity:.4;cursor:default}
+    .chat-note{font-size:11px;color:var(--mute);text-align:center;padding:0 12px 10px}
+
+    @media (max-width:960px){
+      .hero-grid,.about,.creds,.contact{grid-template-columns:1fr}
+      .portrait{max-width:420px}
+      .projects{grid-template-columns:1fr 1fr}
+      .stats{grid-template-columns:1fr 1fr}
+      .stat:nth-child(2){border-right:0}
+      .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .job{grid-template-columns:1fr;gap:6px}
+    }
+    @media (max-width:640px){
+      .hero{padding-top:120px}
+      .projects{grid-template-columns:1fr}
+      .proj.feature{grid-column:auto}
+      form,.badges{grid-template-columns:1fr}
+      .chat-fab .label{display:none}
+      .chat-fab{padding:16px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{opacity:1;transform:none;transition:none}
+      *{animation:none!important}
+    }
+  </style>
 </head>
-<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-slate-100">
+<body>
+  <div class="glow"></div><div class="grain"></div>
+
   <!-- NAV -->
-  <header class="fixed inset-x-0 top-0 z-50">
-    <nav class="mx-auto max-w-7xl px-4 md:px-6 py-3 flex items-center justify-between glass rounded-b-2xl">
-      <!-- Brand -->
-      <a href="#top" class="font-extrabold tracking-tight text-xl">LV</a>
-  
-      <!-- Desktop links -->
-      <div class="hidden md:flex gap-6 text-sm">
-        <a href="#about" class="hover:text-white/90">About</a>
-        <a href="#academicprojects" class="hover:text-white/90">Academic Projects</a>
-        <a href="#experience" class="hover:text-white/90">Experience</a>
-        <a href="#certs" class="hover:text-white/90">Certifications</a>
-        <a href="https://www.linkedin.com/in/lakshminarayana-vudum-75709288/" class="hover:text-white/90" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-  
-      <!-- Desktop CTA -->
-      <a href="#contact" class="hidden md:inline-block bg-white text-slate-900 px-4 py-2 rounded-xl font-semibold hover:opacity-90">Contact</a>
-  
-      <!-- Mobile hamburger -->
-      <button id="menuBtn" class="md:hidden inline-flex items-center justify-center rounded-xl px-3 py-2 border border-white/15 bg-white/10 hover:bg-white/15"
-              aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
-        <svg id="menuIconOpen" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <svg id="menuIconClose" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
-    </nav>
-  
-    <!-- Mobile menu panel -->
-    <div id="mobileMenu" class="md:hidden hidden mx-auto max-w-7xl px-4 md:px-6 pb-4">
-      <div class="glass rounded-2xl p-3 border border-white/10">
-        <div class="grid gap-1 text-sm">
-          <a href="#about" class="block px-3 py-2 rounded-lg hover:bg-white/10">About</a>
-          <a href="#academicprojects" class="block px-3 py-2 rounded-lg hover:bg-white/10">Academic Projects</a>
-          <a href="#experience" class="block px-3 py-2 rounded-lg hover:bg-white/10">Experience</a>
-          <a href="#certs" class="block px-3 py-2 rounded-lg hover:bg-white/10">Certifications</a>
-          <a href="https://www.linkedin.com/in/lakshminarayana-vudum-75709288/" target="_blank" rel="noopener" class="block px-3 py-2 rounded-lg hover:bg-white/10">LinkedIn</a>
-          <a href="#contact" class="block mt-2 bg-white text-slate-900 text-center px-4 py-2 rounded-xl font-semibold hover:opacity-90">Contact</a>
+  <header id="hdr">
+    <div class="wrap">
+      <nav>
+        <a href="#top" class="brand"><b>LV</b>Lakshminarayana Vudum</a>
+        <div class="links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#credentials">Credentials</a>
+          <a href="https://github.com/Vudum" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/lakshminarayana-vudum-75709288/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
+        <div style="display:flex;gap:8px">
+          <a href="#contact" class="btn primary nav-cta">Let's talk</a>
+          <button class="btn menu-btn" id="menuBtn" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">☰</button>
+        </div>
+      </nav>
+      <div class="mobile" id="mobileMenu">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+        <a href="https://github.com/Vudum" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/lakshminarayana-vudum-75709288/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#contact">Contact</a>
       </div>
     </div>
   </header>
-  
-  <!-- BIGGER Alert Banner (dismissible) -->
-  <div id="alert"
-       class="hidden mx-auto max-w-7xl px-4 md:px-6 py-4 md:py-3 mt-24 rounded-xl text-base md:text-sm soft-card flex items-start gap-3"
-       role="alert" aria-live="polite">
-    <svg id="alertIcon" class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm1 14h-2v-2h2v2Zm0-4h-2V7h2v5Z"/>
-    </svg>
-    <span id="alertText" class="flex-1 leading-relaxed"></span>
-    <button id="alertClose" type="button" class="opacity-80 hover:opacity-100 focus:outline-none" aria-label="Close">✕</button>
-  </div>
 
   <!-- HERO -->
-  <section id="top" class="relative pt-28"> <!-- reduced from pt-36 -->
-    <div class="absolute inset-0 -z-10 blur-3xl opacity-40"
-         style="background: radial-gradient(600px 300px at 20% 10%, rgba(59,130,246,.35), transparent),
-                 radial-gradient(600px 300px at 80% 0%, rgba(236,72,153,.25), transparent)"></div>
-    <div class="max-w-7xl mx-auto px-4 md:px-6 py-10 md:py-14 grid md:grid-cols-2 gap-8 items-center">
+  <section class="hero" id="top" style="padding-top:150px">
+    <div class="wrap hero-grid">
       <div>
-        <div class="inline-flex items-center gap-2 text-xs text-white/70 bg-white/5 px-3 py-1 rounded-full tag mb-4">
-          <span>ETM (GPA 4.0)</span>
-          <span class="w-1 h-1 bg-white/40 rounded-full"></span>
-          <span>Graduate Certificate: Product Management</span>
-        </div>
-        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
-          Lakshminarayana <span class="text-white/80">Vudum</span>
-        </h1>
-
-        <!-- NEW punchy positioning -->
-        <p class="mt-4 md:mt-5 text-white/85 max-w-2xl">
-          <span class="font-semibold">QA • Project & Program • Product</span> professional who enjoys hands-on work
-          (Python/Selenium scripting) and driving releases end-to-end. Industry focus:
-          <span class="font-semibold">Healthcare</span> and <span class="font-semibold">Semiconductors (incl. GNSS)</span>.
+        <span class="eyebrow"><span class="dot"></span>Open to Product, Program &amp; Quality leadership roles</span>
+        <h1>I make complex products <span class="serif grad">ship right.</span></h1>
+        <p class="lede">
+          15+ years of keeping quality, releases and programs on track at <strong>Apple, Intel, u-blox and GE Healthcare</strong>,
+          from GNSS firmware to medical devices. Outside work, I <strong>design and build AI-powered products</strong> myself.
         </p>
-
-        <div class="mt-6 md:mt-7 flex flex-wrap gap-3">
-          <a href="#academicprojects" class="bg-white text-slate-900 px-5 py-3 rounded-xl font-semibold hover:opacity-90">See Projects</a>
-          <a href="#contact" class="px-5 py-3 rounded-xl font-semibold border border-white/20 hover:bg-white/10">Contact</a>
+        <div class="cta">
+          <button class="btn ai" data-open-chat><span>✦</span> Ask my AI about me</button>
+          <a href="#projects" class="btn primary">See my work</a>
+          <a href="#contact" class="btn">Contact</a>
         </div>
-        <div class="mt-6 md:mt-7 flex flex-wrap gap-2 text-xs">
-          <span class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30">QA / Release</span>
-          <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30">Project / Program</span>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30">Product</span>
-          <span class="px-3 py-1 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/30">Python · Selenium · GNSS</span>
+        <div class="chips">
+          <span class="chip">QA &amp; Release Management</span>
+          <span class="chip">Program &amp; Scrum</span>
+          <span class="chip">Product Strategy</span>
+          <span class="chip">GNSS</span>
+          <span class="chip">Python · Selenium</span>
+          <span class="chip">AI Agents · Claude API</span>
         </div>
-        <p class="mt-5 text-sm text-white/70">I enjoy <span class="font-semibold text-white">badminton</span> and <span class="font-semibold text-white">travelling</span>.</p>
       </div>
-
-      <!-- PHOTO CARD (no moving shine) -->
-      <div class="relative">
-        <div class="soft-card p-1 rounded-3xl">
-          <div class="soft-card bg-gradient-to-b from-white/10 to-white/5 rounded-3xl p-6 md:p-8">
-            <div class="flex items-center gap-5 mb-6">
-              <div class="relative">
-                <img src="assets/lv.jpg" alt="Lakshminarayana Vudum"
-                     loading="lazy" decoding="async"
-                     class="w-36 h-36 md:w-48 md:h-48 rounded-full object-cover ring-4 ring-white/10 shadow-2xl" />
-                <div class="absolute inset-0 rounded-full pointer-events-none"
-                     style="box-shadow: 0 0 0 8px rgba(99,102,241,.15)"></div>
-              </div>
-              <div>
-                <p class="text-lg md:text-xl font-semibold">Lakshminarayana Vudum</p>
-                <p class="text-white/70 text-sm">QA / Project & Program / Product</p>
-              </div>
-            </div>
-
-            <ul class="space-y-4 text-white/90 text-sm">
-              <li><span class="font-semibold">Summary:</span> Intel (triage & quality program), u-blox (release mgmt / Scrum Master / Test lead), Apple (GNSS testing), GE Healthcare & KaVo Kerr (test leadership)</li>
-              <li><span class="font-semibold">Education:</span> ETM (PSU, OR, USA) • Grad Cert: Product Mgmt • M.Eng IT (Finland)</li>
-            </ul>
+      <div class="portrait reveal">
+        <div class="portrait-in">
+          <img src="assets/lv.jpg" alt="Portrait of Lakshminarayana Vudum" width="600" height="600" decoding="async" />
+          <div class="now">
+            <div class="now-row"><span>Now</span><span>GNSS Engineer · Apple (via OSI)</span></div>
+            <div class="now-row"><span>Based in</span><span>Austin, Texas</span></div>
+            <div class="now-row"><span>Studied</span><span>M.S. ETM · GPA 4.0 · Portland State</span></div>
+            <div class="now-row"><span>Off the clock</span><span>Badminton &amp; travel</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT (no redundancy; concise value) -->
-  <section id="about" class="mx-auto max-w-7xl px-4 md:px-6 py-10">
-    <div class="grid md:grid-cols-3 gap-8">
-      <div class="md:col-span-1">
-        <h2 class="text-2xl md:text-3xl font-extrabold">About</h2>
-        <p class="text-white/70 mt-3">
-          I align quality, delivery, and product outcomes—comfortable leading programs or rolling up sleeves to script, analyze, and ship.
-        </p>
+  <!-- STATS -->
+  <div class="wrap reveal">
+    <div class="stats">
+      <div class="stat"><b>15+</b><span>years in tech</span></div>
+      <div class="stat"><b>5</b><span>industry leaders worked with</span></div>
+      <div class="stat"><b>4</b><span>live products built on the side</span></div>
+      <div class="stat"><b>5</b><span>certifications: PMP, PSM, PSPO, ISTQB, AWS</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker mono">01 · About</div><h2>Program lead by role.<br><span class="serif grad">Builder by instinct.</span></h2></div>
       </div>
-      <div class="md:col-span-2 grid md:grid-cols-2 gap-6">
-        <div class="soft-card p-6 bg-white/5 border border-white/10">
-          <h3 class="font-semibold mb-2">Education</h3>
-          <ul class="text-white/80 text-sm space-y-2">
-            <li><strong>M.S., Engineering & Technology Management</strong> — Portland State University, OR, USA (Aug 2025)</li>
-            <li><strong>Graduate Certificate, Product Management</strong> — Portland State University (Aug 2025)</li>
-            <li><strong>M.Eng., Information Technology</strong> — Metropolia UAS, Finland (2020)</li>
-            <li><strong>B.Tech., EICE</strong> — Sri Venkateswara University (2006)</li>
-          </ul>
+      <div class="about">
+        <div class="card reveal">
+          <p>I started in <strong>software testing</strong> and grew into <strong>test leadership, release management and program management</strong>: the people who make sure a product actually works and actually ships.</p>
+          <p>I've led quality for <strong>dental and medical devices</strong> at GE Healthcare and KaVo Kerr, automated <strong>triage and quality programs at Intel</strong>, run <strong>GNSS firmware releases as Scrum Master at u-blox</strong> in Finland, and today test <strong>location performance on iOS for Apple</strong>.</p>
+          <p style="margin:0">My master's in <strong>Engineering &amp; Technology Management</strong> and certificate in <strong>Product Management</strong> added the product side: discovery, strategy, and turning a fuzzy mission into a plan. Now I build my own products to put it all into practice.</p>
         </div>
-        <div class="soft-card p-6 bg-white/5 border border-white/10">
-          <h3 class="font-semibold mb-2">Focus & Tools</h3>
-          <ul class="text-white/80 text-sm space-y-2">
-            <li>QA strategy, release management, triage & stakeholder comms</li>
-            <li>Project & program execution (Scrum/Kanban), risk & metrics</li>
-            <li>Python, Selenium, data analysis, GNSS tooling</li>
-          </ul>
+        <div class="card pillars reveal">
+          <div class="pillar"><i>✓</i><div><h3>Quality you can trust</h3><p>QA strategy, test leadership across hardware and software, regulated environments, triage and root-cause.</p></div></div>
+          <div class="pillar"><i>⇢</i><div><h3>Delivery that lands</h3><p>Release management, Scrum and Kanban, risk, metrics and clear stakeholder communication.</p></div></div>
+          <div class="pillar"><i>◎</i><div><h3>Product thinking</h3><p>User research, market sizing, value propositions, specs and go-to-market.</p></div></div>
+          <div class="pillar"><i>⌘</i><div><h3>Hands-on technical</h3><p>Python, Selenium, PHP, data analysis, GNSS tooling, and AI agents built on the Claude API.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- PROJECTS -->
-  <section id="academicprojects" class="mx-auto max-w-7xl px-4 md:px-6 py-12">
-    <div class="flex items-end justify-between mb-6">
-      <h2 class="text-2xl md:text-3xl font-extrabold">Academic Projects</h2>
-      <a href="https://www.linkedin.com/in/lakshminarayana-vudum-75709288/" target="_blank" rel="noopener"
-         class="hidden md:inline-block text-sm underline underline-offset-4 text-white/80 hover:text-white">Download Résumé</a>
-    </div>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold text-lg">NutriPix — Calorie Tracker App</h3>
-        <p class="text-white/70 text-sm mt-2">Python (OpenAI API, Streamlit) to estimate calories from food images; research-driven specs & prototypes.</p>
-        <ul class="text-xs text-white/60 mt-3 space-y-1 list-disc list-inside">
-          <li>User interviews, surveys, market sizing</li>
-          <li>Image analysis pipeline prototype</li>
-        </ul>
-      </article>
-      <article class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold text-lg">InnoFit — VR/AR Fitness Concept</h3>
-        <p class="text-white/70 text-sm mt-2">Requirements, mockups, UX workflows; delivered a validated concept with specs.</p>
-      </article>
-      <article class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold text-lg">PhotonIQ — SPAD LiDAR Strategy</h3>
-        <p class="text-white/70 text-sm mt-2">Go-to-market & product strategy to cut power/data while improving accuracy; VPC & BMC.</p>
-      </article>
-      <article class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold text-lg">Peloton Vision — Tech Marketing</h3>
-        <p class="text-white/70 text-sm mt-2">SWOT, TAM/SAM/SOM, and KPI framework for a VR/AR fitness product.</p>
-      </article>
-      <article class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold text-lg">FoodLink — Nonprofit App (PM)</h3>
-        <p class="text-white/70 text-sm mt-2">Project charter, $30K budget, WBS; donor dashboard & launch plan.</p>
-      </article>
-      <article class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold text-lg">ML for Stock Close Price</h3>
-        <p class="text-white/70 text-sm mt-2">Built a linear regression model to predict same-day close from open on 1Y data.</p>
-      </article>
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker mono">02 · Projects</div><h2>Things I've <span class="serif grad">built &amp; shaped.</span></h2></div>
+        <div class="tabs" role="tablist" aria-label="Filter projects">
+          <button class="tab" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="personal">Personal</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="academic">Academic</button>
+        </div>
+      </div>
+
+      <div class="projects">
+        <!-- PERSONAL -->
+        <article class="card proj feature reveal" data-type="personal" data-feature style="--accent:linear-gradient(90deg,#7c9cff,#c084fc)">
+          <div class="proj-top"><span class="badge">Personal · AI</span><span class="badge live">Live</span></div>
+          <h3>Scrum Simu: practise Scrum with an AI team</h3>
+          <p class="hook">You play Product Owner or Scrum Master. AI teammates (Scrum Master, PO, Developer, Tester) run real ceremonies with you by voice across three sprints: they talk, push back, do their work between meetings, and update a live Scrum board.</p>
+          <ul>
+            <li>Multi-agent design: each teammate is its own Claude agent, and a "Board Keeper" agent turns decisions into board changes</li>
+            <li>The board is an MCP server, so agents change it only through visible tool calls</li>
+            <li>Voice in and out with synced captions; Scrum rules enforced in code; daily cost cap and a free scripted mode</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>Flask</span><span>Claude API</span><span>MCP</span><span>Speech</span><span>JavaScript</span></div>
+          <div class="proj-links"><a href="/aiscrum/" target="_blank" rel="noopener">Try it live ↗</a><a href="https://github.com/Vudum/aiscrum" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="card proj reveal" data-type="personal" style="--accent:#34d399">
+          <div class="proj-top"><span class="badge">Personal · Product</span><span class="badge live">Live</span></div>
+          <h3>Mission → Product pipeline</h3>
+          <p class="hook">Type a mission statement as a stakeholder would, and watch it move through a full product development pipeline, from opportunity screening to concept, specs, system design and launch.</p>
+          <ul><li>Based on <em>Product Design and Development</em> (Ulrich, Eppinger &amp; Yang)</li></ul>
+          <div class="stack"><span>Product Mgmt</span><span>JavaScript</span><span>UX</span></div>
+          <div class="proj-links"><a href="/pm-pipeline/" target="_blank" rel="noopener">Try it live ↗</a></div>
+        </article>
+
+        <article class="card proj reveal" data-type="personal" style="--accent:#fbbf24">
+          <div class="proj-top"><span class="badge">Personal · Small business</span><span class="badge live">Live</span></div>
+          <h3>VPark: parking management</h3>
+          <p class="hook">A complete system for a real parking business in Tirupati, India: check-in, WhatsApp tickets with live timers and QR codes, daily and monthly plans, and payment reminders.</p>
+          <ul><li>Replaces paper tickets with a free WhatsApp flow</li><li>Automatic 60-day data clean-up</li></ul>
+          <div class="stack"><span>PHP</span><span>MySQL</span><span>WhatsApp</span><span>cPanel</span></div>
+          <div class="proj-links"><a href="/vpark/" target="_blank" rel="noopener">Visit site ↗</a><a href="https://github.com/Vudum/vpark" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="card proj reveal" data-type="personal" style="--accent:#f472b6">
+          <div class="proj-top"><span class="badge">Personal · Web</span><span class="badge live">Live</span></div>
+          <h3>Merit &amp; Matter: law practice website</h3>
+          <p class="hook">Designed and built the website for a Tirupati-based High Court advocate: practice areas, credentials and contact, in a fast, responsive site.</p>
+          <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <div class="proj-links"><a href="/nirnaya/" target="_blank" rel="noopener">Visit site ↗</a></div>
+        </article>
+
+        <article class="card proj reveal" data-type="personal" style="--accent:#7c9cff">
+          <div class="proj-top"><span class="badge">Personal · AI</span></div>
+          <h3>RAG chatbot for your documents</h3>
+          <p class="hook">Upload PDFs, Word or text files, or point it at a web page such as Confluence, then ask questions and get answers grounded in that content.</p>
+          <div class="stack"><span>Python</span><span>LangChain</span><span>ChromaDB</span><span>Streamlit</span></div>
+          <div class="proj-links"><a href="https://github.com/Vudum/Openai_RAG_Chatbot" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="card proj reveal" data-type="personal" style="--accent:#c084fc">
+          <div class="proj-top"><span class="badge">Personal · AI</span><span class="badge live">On this page</span></div>
+          <h3>This portfolio's AI assistant</h3>
+          <p class="hook">The chat in the corner answers questions about my experience, grounded only in my real background, with guardrails, rate limits and a free offline mode.</p>
+          <div class="stack"><span>Claude API</span><span>PHP</span><span>JavaScript</span></div>
+          <div class="proj-links"><a href="#" data-open-chat>Ask it something →</a></div>
+        </article>
+
+        <!-- ACADEMIC -->
+        <article class="card proj reveal" data-type="academic" style="--accent:#34d399">
+          <div class="proj-top"><span class="badge">Academic · Product</span></div>
+          <h3>NutriPix: calorie tracker from a photo</h3>
+          <p class="hook">Estimates calories from food images with an image-analysis prototype; specs and prototypes driven by user interviews, surveys and market sizing.</p>
+          <div class="stack"><span>Python</span><span>OpenAI API</span><span>Streamlit</span><span>Research</span></div>
+          <div class="proj-links"><a href="https://github.com/Vudum/NutriPix" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+        <article class="card proj reveal" data-type="academic" style="--accent:#7c9cff">
+          <div class="proj-top"><span class="badge">Academic · Strategy</span></div>
+          <h3>PhotonIQ: SPAD LiDAR strategy</h3>
+          <p class="hook">Go-to-market and product strategy for a LiDAR sensor that cuts power and data while improving accuracy.</p>
+          <div class="stack"><span>Value Proposition Canvas</span><span>Business Model Canvas</span></div>
+        </article>
+        <article class="card proj reveal" data-type="academic" style="--accent:#c084fc">
+          <div class="proj-top"><span class="badge">Academic · UX</span></div>
+          <h3>InnoFit: VR/AR fitness concept</h3>
+          <p class="hook">Requirements, mockups and UX workflows for a VR/AR fitness product, delivered as a validated concept with specs.</p>
+          <div class="stack"><span>Requirements</span><span>Mockups</span><span>UX</span></div>
+        </article>
+        <article class="card proj reveal" data-type="academic" style="--accent:#f472b6">
+          <div class="proj-top"><span class="badge">Academic · Marketing</span></div>
+          <h3>Peloton Vision: tech marketing</h3>
+          <p class="hook">SWOT, TAM/SAM/SOM and a KPI framework for taking a VR/AR fitness product to market.</p>
+          <div class="stack"><span>SWOT</span><span>Market sizing</span><span>KPIs</span></div>
+        </article>
+        <article class="card proj reveal" data-type="academic" style="--accent:#fbbf24">
+          <div class="proj-top"><span class="badge">Academic · Project Mgmt</span></div>
+          <h3>FoodLink: nonprofit app</h3>
+          <p class="hook">Project charter, $30K budget and WBS for a nonprofit food app, plus a donor dashboard and launch plan.</p>
+          <div class="stack"><span>Charter</span><span>Budget</span><span>WBS</span></div>
+        </article>
+        <article class="card proj reveal" data-type="academic" style="--accent:#34d399">
+          <div class="proj-top"><span class="badge">Academic · ML</span></div>
+          <h3>Predicting stock close prices</h3>
+          <p class="hook">A linear regression model that predicts the same-day close from the open, trained on a year of data.</p>
+          <div class="stack"><span>Python</span><span>scikit-learn</span><span>Regression</span></div>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
-  <section id="experience" class="mx-auto max-w-7xl px-4 md:px-6 py-12">
-    <h2 class="text-2xl md:text-3xl font-extrabold mb-6">Experience</h2>
-    <div class="grid lg:grid-cols-3 gap-6">
-      <div class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold">GNSS Engineer — OSI (Apple)</h3>
-        <p class="text-white/70 text-sm mt-1">Apr 2025 – Current • Austin, TX</p>
-        <ul class="text-white/80 text-sm mt-3 space-y-2 list-disc list-inside">
-          <li>GNSS fitness & drive test execution on iOS builds</li>
-          <li>NovAtel Inertial Explorer & GNSS equipment expertise</li>
-        </ul>
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker mono">03 · Experience</div><h2>Where I've <span class="serif grad">delivered.</span></h2></div>
+        <p class="sec-sub">Semiconductors, GNSS and healthcare: industries where quality isn't optional.</p>
       </div>
-      <div class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold">Release Manager / Test Lead — u-blox</h3>
-        <p class="text-white/70 text-sm mt-1">Apr 2023 – May 2024 • Finland</p>
-        <ul class="text-white/80 text-sm mt-3 space-y-2 list-disc list-inside">
-          <li>Release management (GNSS FW), Scrum Master & test leadership</li>
-          <li>Spirent simulator scenarios; GNSS logs & analysis</li>
-        </ul>
-      </div>
-      <div class="soft-card bg-white/5 border border-white/10 p-6">
-        <h3 class="font-semibold">Intel • GE Healthcare • KaVo Kerr</h3>
-        <p class="text-white/70 text-sm mt-1">2010 – 2023</p>
-        <ul class="text-white/80 text-sm mt-3 space-y-2 list-disc list-inside">
-          <li>Intel: triage automation & quality program management (Python/Selenium)</li>
-          <li>GE & KaVo Kerr: test leadership across HW/SW, regulatory, mobile & cloud</li>
-        </ul>
+      <div class="timeline">
+        <div class="job card reveal">
+          <div><div class="when mono">Apr 2025 – Present</div><div class="co">OSI, for Apple · Austin, TX</div></div>
+          <div><h3>GNSS Engineer</h3>
+            <ul><li>Run GNSS fitness and drive tests on iOS builds to measure location performance</li>
+                <li>Work with NovAtel Inertial Explorer and professional GNSS reference equipment</li></ul></div>
+        </div>
+        <div class="job card reveal">
+          <div><div class="when mono">Apr 2023 – May 2024</div><div class="co">u-blox · Finland</div></div>
+          <div><h3>Release Manager · Scrum Master · Test Lead</h3>
+            <ul><li>Owned releases of GNSS firmware and ran the team as Scrum Master</li>
+                <li>Led testing with Spirent simulator scenarios and GNSS log analysis</li></ul></div>
+        </div>
+        <div class="job card reveal">
+          <div><div class="when mono">Earlier</div><div class="co">Intel</div></div>
+          <div><h3>Quality Program Management &amp; Triage Automation</h3>
+            <ul><li>Automated triage and ran quality programs with Python and Selenium</li></ul></div>
+        </div>
+        <div class="job card reveal">
+          <div><div class="when mono">2010 onward</div><div class="co">GE Healthcare · KaVo Kerr</div></div>
+          <div><h3>Test Lead</h3>
+            <ul><li>Led testing across hardware and software for medical and dental products, in regulated environments</li>
+                <li>Covered device, mobile and cloud components</li></ul></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CERTS -->
-  <section id="certs" class="mx-auto max-w-7xl px-4 md:px-6 py-12">
-    <h2 class="text-2xl md:text-3xl font-extrabold mb-6">Certifications</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      <div class="soft-card bg-white/5 border border-white/10 p-4 text-center">AWS Cloud Practitioner</div>
-      <div class="soft-card bg-white/5 border border-white/10 p-4 text-center">PMP</div>
-      <div class="soft-card bg-white/5 border border-white/10 p-4 text-center">PSPO I</div>
-      <div class="soft-card bg-white/5 border border-white/10 p-4 text-center">PSM (Scrum Master)</div>
-      <div class="soft-card bg-white/5 border border-white/10 p-4 text-center">ISTQB Foundation</div>
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker mono">04 · Credentials</div><h2>Education &amp; <span class="serif grad">certifications.</span></h2></div>
+      </div>
+      <div class="creds">
+        <div class="card edu reveal">
+          <div class="edu-row"><div><b>M.S., Engineering &amp; Technology Management</b><span>Portland State University, Oregon · GPA 4.0</span></div><em>2025</em></div>
+          <div class="edu-row"><div><b>Graduate Certificate, Product Management</b><span>Portland State University</span></div><em>2025</em></div>
+          <div class="edu-row"><div><b>M.Eng., Information Technology</b><span>Metropolia University of Applied Sciences, Finland</span></div><em>2020</em></div>
+          <div class="edu-row"><div><b>B.Tech., Electronics, Instrumentation &amp; Control Engg.</b><span>Sri Venkateswara University, India</span></div><em>2006</em></div>
+        </div>
+        <div class="badges reveal">
+          <div class="cert"><i style="background:#7c9cff">PMP</i>Project Management Professional</div>
+          <div class="cert"><i style="background:#c084fc">PSM</i>Professional Scrum Master</div>
+          <div class="cert"><i style="background:#f472b6">PSPO</i>Professional Scrum Product Owner I</div>
+          <div class="cert"><i style="background:#34d399">ISTQB</i>ISTQB Foundation</div>
+          <div class="cert" style="grid-column:1/-1"><i style="background:#fbbf24">AWS</i>AWS Certified Cloud Practitioner</div>
+        </div>
+      </div>
     </div>
-    <!-- If you want logos later, I can swap these cards to logo tiles; not required now -->
   </section>
 
   <!-- CONTACT -->
-<section id="contact" class="mx-auto max-w-2xl px-4 md:px-6 py-16">
-  <div class="soft-card bg-white/5 border border-white/10 p-8">
-    <h2 class="text-2xl md:text-3xl font-extrabold">Contact</h2>
-    <p class="text-white/70 mt-2 text-sm">I’ll get back to you as soon as I can.</p>
-
-    <!-- Web3Forms: no backend, secure delivery -->
-    <form id="contactForm" class="mt-6 grid sm:grid-cols-2 gap-4"
-          method="POST" action="https://api.web3forms.com/submit" novalidate>
-
-      <!-- REQUIRED: your Web3Forms access key -->
-      <input type="hidden" name="access_key" value="4437c480-e279-48a7-a272-4f4b75d72a81" />
-
-      <!-- Helpful metadata -->
-      <input type="hidden" name="from_name" value="lvudum.com" />
-      <input type="hidden" name="subject" value="New message from lvudum.com" />
-
-      <!-- Spam honeypot (leave hidden) -->
-      <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
-
-      <div>
-        <label class="block text-sm mb-2">First Name *</label>
-        <input type="text" name="firstName" required autocomplete="given-name"
-               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 focus:outline-none focus:ring-4" />
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="side reveal">
+        <div class="kicker mono">05 · Contact</div>
+        <h2>Let's build something <span class="serif grad">that ships.</span></h2>
+        <p>Hiring for product, program or quality leadership? Have a project in mind? Send a note and I'll get back to you soon.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="https://www.linkedin.com/in/lakshminarayana-vudum-75709288/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/Vudum" target="_blank" rel="noopener">GitHub ↗</a>
+          <button class="btn ai" data-open-chat>✦ Ask my AI</button>
+        </div>
       </div>
-      <div>
-        <label class="block text-sm mb-2">Last Name</label>
-        <input type="text" name="lastName" autocomplete="family-name"
-               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 focus:outline-none focus:ring-4" />
+      <div class="card reveal">
+        <form id="contactForm" method="POST" action="https://api.web3forms.com/submit" novalidate>
+          <input type="hidden" name="access_key" value="4437c480-e279-48a7-a272-4f4b75d72a81" />
+          <input type="hidden" name="from_name" value="lvudum.com" />
+          <input type="hidden" name="subject" value="New message from lvudum.com" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+          <div><label for="fn">First name *</label><input id="fn" type="text" name="firstName" required autocomplete="given-name" /></div>
+          <div><label for="ln">Last name</label><input id="ln" type="text" name="lastName" autocomplete="family-name" /></div>
+          <div><label for="em">Email *</label><input id="em" type="email" name="email" required autocomplete="email" /></div>
+          <div><label for="ph">Phone</label><input id="ph" type="tel" name="phone" autocomplete="tel" /></div>
+          <div class="full"><label for="msg">Message *</label><textarea id="msg" name="message" rows="6" required></textarea></div>
+          <div class="full" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn primary">Send message →</button>
+          </div>
+        </form>
       </div>
-      <div class="sm:col-span-2">
-        <label class="block text-sm mb-2">Email *</label>
-        <input type="email" name="email" required autocomplete="email" inputmode="email"
-               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 focus:outline-none focus:ring-4" />
-      </div>
-      <div class="sm:col-span-2">
-        <label class="block text-sm mb-2">Phone</label>
-        <input type="tel" name="phone" autocomplete="tel" inputmode="tel"
-               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/10 focus:outline-none focus:ring-4" />
-      </div>
-      <div class="sm:col-span-2">
-        <label class="block text-sm mb-2">Message *</label>
-        <textarea name="message" required rows="7"
-                  class="w-full px-4 py-4 rounded-xl bg-white/10 border border-white/10 focus:outline-none focus:ring-4"></textarea>
-      </div>
+    </div>
+  </section>
 
-      <div class="sm:col-span-2 flex items-center justify-between">
-        <p class="text-xs text-white/60">* Required</p>
-        <button type="submit"
-                class="bg-white text-slate-900 px-6 py-3 rounded-xl font-semibold hover:opacity-90">
-          Send Message
-        </button>
-      </div>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="yr"></span> Lakshminarayana Vudum</span>
+      <span>Built by hand, with an AI assistant inside.</span>
+    </div>
+  </footer>
+
+  <!-- CHAT -->
+  <button class="chat-fab" id="chatFab" data-open-chat aria-controls="chat"><span class="spark">✦</span><span class="label">Ask my AI</span></button>
+  <div class="chat" id="chat" role="dialog" aria-label="Chat about Lakshminarayana" hidden>
+    <div class="chat-head">
+      <img src="assets/lv.jpg" alt="" />
+      <div><b>Ask about Lakshminarayana</b><span id="chatStatus">● AI assistant</span></div>
+      <button class="chat-x" id="chatClose" aria-label="Close chat">✕</button>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="suggest" id="suggest"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" maxlength="500" placeholder="Ask about experience, projects, skills…" autocomplete="off" aria-label="Your question" />
+      <button type="submit" id="chatSend" aria-label="Send">↑</button>
     </form>
+    <div class="chat-note">AI can make mistakes. For anything important, use the contact form.</div>
   </div>
-</section>
 
-<!-- Success modal -->
-<div id="formSuccess" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-  <div class="bg-white text-slate-900 rounded-2xl shadow-2xl p-8 max-w-sm mx-4 text-center">
-    <h3 class="text-lg font-semibold mb-3">✅ Message Sent</h3>
-    <p class="text-sm mb-6">Thanks! Your message has been sent successfully.</p>
-    <button id="okBtn" class="bg-slate-900 text-white px-6 py-2 rounded-xl hover:opacity-90">OK</button>
-  </div>
-</div>
+  <script src="assets/chat.js" defer></script>
+  <script>
+  (function(){
+    document.getElementById('yr').textContent = new Date().getFullYear();
 
-<script>
-(function () {
-  const form  = document.getElementById('contactForm');
-  const modal = document.getElementById('formSuccess');
-  const okBtn = document.getElementById('okBtn');
+    // Header background on scroll
+    var hdr = document.getElementById('hdr');
+    var onScroll = function(){ hdr.classList.toggle('scrolled', window.scrollY > 20); };
+    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  if (!form) return;
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-
-    // quick required check
-    const required = ['firstName','email','message'];
-    for (const n of required) {
-      const el = form.elements[n];
-      if (!el || !el.value.trim()) {
-        alert("Please fill in First Name, Email, and Message.");
-        return;
-      }
-    }
-
-    const btn  = form.querySelector('button[type="submit"]');
-    const orig = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Sending…';
-
-    try {
-      const fd  = new FormData(form);
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: fd,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      // helpful debug in dev tools
-      console.log('Web3Forms status:', res.status);
-
-      const data = await res.json().catch(() => null);
-      console.log('Web3Forms data:', data);
-
-      if (res.ok && data && (data.success === true || data.message === 'Submission successful')) {
-        form.reset();
-        modal.classList.remove('hidden'); // show success modal
-      } else {
-        const msg = (data && (data.message || data.error)) || 'Sorry, email could not be sent.';
-        alert(msg);
-      }
-    } catch (err) {
-      console.error('Network error:', err);
-      alert("Network error. Please try again.");
-    } finally {
-      btn.disabled = false; btn.textContent = orig;
-    }
-  });
-
-  okBtn?.addEventListener('click', () => {
-    modal.classList.add('hidden');
-  });
-})();
-</script>
-<script>
-  (function () {
-    const btn = document.getElementById('menuBtn');
-    const panel = document.getElementById('mobileMenu');
-    const openI = document.getElementById('menuIconOpen');
-    const closeI = document.getElementById('menuIconClose');
-    if (!btn || !panel) return;
-
-    btn.addEventListener('click', () => {
-      const isOpen = panel.classList.toggle('hidden') === false;
-      btn.setAttribute('aria-expanded', String(isOpen));
-      openI.classList.toggle('hidden', isOpen);
-      closeI.classList.toggle('hidden', !isOpen);
+    // Mobile menu
+    var btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', function(){
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '✕' : '☰';
+    });
+    menu.addEventListener('click', function(e){
+      if (e.target.tagName === 'A'){ menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='☰'; }
     });
 
-    // Close menu when clicking a link
-    panel.addEventListener('click', (e) => {
-      if (e.target.tagName.toLowerCase() === 'a') {
-        panel.classList.add('hidden');
-        btn.setAttribute('aria-expanded', 'false');
-        openI.classList.remove('hidden');
-        closeI.classList.add('hidden');
-      }
+    // Reveal on scroll
+    var els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+      els.forEach(function(el){ io.observe(el); });
+    } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+    // Project filter
+    var tabs = document.querySelectorAll('.tab'), projs = document.querySelectorAll('.proj');
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        var f = t.dataset.filter;
+        tabs.forEach(function(x){ x.setAttribute('aria-selected', String(x === t)); });
+        projs.forEach(function(p){
+          p.hidden = !(f === 'all' || p.dataset.type === f);
+          if (!p.hidden) p.classList.add('in');
+        });
+      });
+    });
+
+    // Contact form (Web3Forms) with inline messages
+    var form = document.getElementById('contactForm'), msg = document.getElementById('formMsg');
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      msg.className = 'form-msg'; msg.textContent = '';
+      var bad = [];
+      ['firstName','email','message'].forEach(function(n){
+        var el = form.elements[n]; var v = el.value.trim();
+        var ok = v && (n !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        el.classList.toggle('invalid', !ok);
+        if (!ok) bad.push(el);
+      });
+      if (bad.length){ msg.className = 'form-msg err'; msg.textContent = 'Please fill in your first name, a valid email and a message.'; bad[0].focus(); return; }
+      var sbtn = form.querySelector('button[type=submit]'), orig = sbtn.textContent;
+      sbtn.disabled = true; sbtn.textContent = 'Sending…';
+      try {
+        var res = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
+        var data = await res.json().catch(function(){ return null; });
+        if (res.ok && data && data.success){ form.reset(); msg.className='form-msg ok'; msg.textContent='✓ Thanks! Your message is on its way.'; }
+        else { msg.className='form-msg err'; msg.textContent=(data && data.message) || 'Sorry, the message could not be sent. Please try again.'; }
+      } catch(err){ msg.className='form-msg err'; msg.textContent='Network error. Please try again.'; }
+      finally { sbtn.disabled=false; sbtn.textContent=orig; }
     });
   })();
-</script>
+  </script>
+</body>
+</html>
