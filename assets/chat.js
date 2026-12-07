@@ -23,7 +23,7 @@
   // ---------- Offline answers (used when the AI endpoint is unavailable) ----------
   var KB = [
     { k: ['today', 'current', 'now', 'apple', 'osi', 'job', 'lead', 'connectivity'],
-      a: NAME + " is a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since February 2026, after joining in April 2025 as a GNSS Engineer). The role covers leading GNSS fitness and drive testing on iOS, leading day-to-day execution and a team of OSI engineers, high-level GNSS data analysis, and automating test data validation with Python and AI (Claude)." },
+      a: NAME + " is a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025). The role covers leading GNSS fitness and drive testing on iOS, leading day-to-day execution and a team of OSI engineers, high-level GNSS data analysis, and automating test data validation with Python and AI (Claude)." },
     { k: ['gnss', 'gps', 'location', 'u-blox', 'ublox', 'spirent', 'novatel', 'firmware'],
       a: "GNSS is a core strength. At u-blox in Finland (2023–2024), " + NAME + " was Release Manager, Scrum Master and Test Lead for GNSS firmware, building Spirent simulator scenarios and analysing GNSS logs. Today the work continues at Apple, testing iOS location performance." },
     { k: ['ai', 'agent', 'tool', 'claude', 'llm', 'chatbot', 'rag', 'mcp', 'scrum simu', 'aiscrum'],
