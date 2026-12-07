@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Lakshminarayana Vudum</title>
+  <meta name="description" content="Get in touch with Lakshminarayana Vudum about program, project, quality or AI tool work." />
+  <meta property="og:title" content="Contact — Lakshminarayana Vudum">
+  <meta property="og:description" content="Get in touch with Lakshminarayana Vudum about program, project, quality or AI tool work.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lvudum.com/contact.html">
+  <meta property="og:image" content="https://lvudum.com/assets/lv.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="glow"></div>
+  <header id="hdr">
+    <div class="wrap">
+      <nav>
+        <a href="index.html" class="brand"><b>LV</b>Lakshminarayana Vudum</a>
+        <div class="links">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ai nav-ai" data-open-chat>✦ Ask my AI</button>
+          <button class="btn menu-btn" id="menuBtn" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">☰</button>
+        </div>
+      </nav>
+      <div class="mobile" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker mono">Contact</div>
+        <h1>Let's <span class="serif grad">talk.</span></h1>
+        <p class="lede">Hiring for program, project or quality leadership, or have an AI tool in mind? Send a note and I'll reply soon.</p>
+      </div>
+    </section>
+    <section class="block">
+      <div class="wrap contact">
+        <div class="side reveal">
+          <a class="btn" href="https://www.linkedin.com/in/lakshminarayana-vudum-75709288/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/Vudum" target="_blank" rel="noopener">GitHub ↗</a>
+          <button class="btn ai" data-open-chat>✦ Ask my AI a quick question</button>
+        </div>
+        <div class="card reveal">
+          <form id="contactForm" method="POST" action="https://api.web3forms.com/submit" novalidate>
+            <input type="hidden" name="access_key" value="4437c480-e279-48a7-a272-4f4b75d72a81" />
+            <input type="hidden" name="from_name" value="lvudum.com" />
+            <input type="hidden" name="subject" value="New message from lvudum.com" />
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+            <div><label for="fn">First name *</label><input id="fn" type="text" name="firstName" required autocomplete="given-name" /></div>
+            <div><label for="ln">Last name</label><input id="ln" type="text" name="lastName" autocomplete="family-name" /></div>
+            <div><label for="em">Email *</label><input id="em" type="email" name="email" required autocomplete="email" /></div>
+            <div><label for="ph">Phone</label><input id="ph" type="tel" name="phone" autocomplete="tel" /></div>
+            <div class="full"><label for="msg">Message *</label><textarea id="msg" name="message" rows="6" required></textarea></div>
+            <div class="full" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+              <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn primary">Send message →</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="yr"></span> Lakshminarayana Vudum</span>
+      <span><a href="https://www.linkedin.com/in/lakshminarayana-vudum-75709288/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Vudum" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+  <script src="assets/chat.js" defer></script>
+</body>
+</html>

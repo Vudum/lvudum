@@ -39,7 +39,7 @@
     { k: ['educat', 'degree', 'study', 'university', 'master', 'gpa', 'portland', 'psu'],
       a: "Education:\n• M.S., Engineering & Technology Management, Portland State University (2025, GPA 4.0)\n• Graduate Certificate in Product Management, Portland State (2025)\n• M.Eng., Information Technology, Metropolia UAS, Finland (2020)\n• B.Tech., Electronics, Instrumentation & Control Engineering, Sri Venkateswara University (2006)" },
     { k: ['role', 'hire', 'hiring', 'open', 'available', 'opportunit', 'fit', 'looking'],
-      a: NAME + " is open to Product, Program and Quality leadership roles, especially where hardware, firmware or regulated software meets a product that has to ship reliably. The best next step is the contact form below or LinkedIn." },
+      a: NAME + " is open to Product, Program and Quality leadership roles, especially where hardware, firmware or regulated software meets a product that has to ship reliably. The best next step is the Contact page (lvudum.com/contact.html) or LinkedIn." },
     { k: ['product', 'pm', 'strategy', 'market'],
       a: "On the product side: a Graduate Certificate in Product Management plus coursework projects in user research, market sizing (TAM/SAM/SOM), value proposition and business model canvases, and go-to-market, applied in projects like NutriPix, PhotonIQ and the Mission → Product pipeline." },
     { k: ['scrum', 'agile', 'program', 'release', 'manage'],
@@ -49,7 +49,7 @@
     { k: ['hobby', 'hobbies', 'free time', 'fun', 'badminton', 'travel'],
       a: "Outside work: badminton and travelling." },
     { k: ['contact', 'email', 'reach', 'linkedin', 'talk', 'call'],
-      a: "The easiest way is the contact form at the bottom of this page, or LinkedIn: linkedin.com/in/lakshminarayana-vudum-75709288" },
+      a: "The easiest way is the Contact page (lvudum.com/contact.html), or LinkedIn: linkedin.com/in/lakshminarayana-vudum-75709288" },
     { k: ['experience', 'background', 'career', 'years', 'who', 'about', 'summary'],
       a: NAME + " has 8 years in leadership roles, running projects, programs and quality programs at GE Healthcare, KaVo Kerr, Intel and u-blox, and now works on GNSS for Apple. Today " + NAME + " also builds AI-powered tools and drives them end to end, from idea to launch." }
   ];
@@ -62,12 +62,27 @@
       if (n > score) { score = n; best = e; }
     });
     if (best) return best.a;
-    return "I don't have a good answer for that one. Try asking about experience, projects, skills or certifications, or send " + NAME + " a note with the contact form below.";
+    return "I don't have a good answer for that one. Try asking about experience, projects, skills or certifications, or send " + NAME + " a note on the Contact page (lvudum.com/contact.html).";
   }
 
   // ---------- DOM ----------
+  // The widget's HTML is added here so every page gets the same chat.
+  if (!document.getElementById('chat')) {
+    document.body.insertAdjacentHTML('beforeend',
+      '<button class="chat-fab" id="chatFab" data-open-chat aria-controls="chat"><span>✦</span><span class="label">Ask my AI</span></button>' +
+      '<div class="chat" id="chat" role="dialog" aria-label="Chat about ' + NAME + '" hidden>' +
+        '<div class="chat-head"><img src="assets/lv.jpg" alt="" />' +
+          '<div><b>Ask about ' + NAME + '</b><span id="chatStatus">● AI assistant</span></div>' +
+          '<button class="chat-x" id="chatClose" aria-label="Close chat">✕</button></div>' +
+        '<div class="msgs" id="msgs" aria-live="polite"></div>' +
+        '<div class="suggest" id="suggest"></div>' +
+        '<form class="chat-form" id="chatForm">' +
+          '<input id="chatInput" type="text" maxlength="500" placeholder="Ask about experience, projects, skills…" autocomplete="off" aria-label="Your question" />' +
+          '<button type="submit" id="chatSend" aria-label="Send">↑</button></form>' +
+        '<div class="chat-note">AI can make mistakes. For anything important, use the contact page.</div>' +
+      '</div>');
+  }
   var chat = document.getElementById('chat');
-  if (!chat) return;
   var fab = document.getElementById('chatFab');
   var msgsEl = document.getElementById('msgs');
   var form = document.getElementById('chatForm');
