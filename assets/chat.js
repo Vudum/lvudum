@@ -71,11 +71,16 @@
   // The widget's HTML is added here so every page gets the same chat.
   if (!document.getElementById('chat')) {
     document.body.insertAdjacentHTML('beforeend',
+      '<div class="chat-teaser" id="chatTeaser" hidden>' +
+        '<button class="teaser-body" data-open-chat><b>👋 Hi, I\'m an AI chatbot.</b><span>Ask me anything about ' + NAME + '\'s experience, certifications or projects.</span></button>' +
+        '<button class="teaser-x" id="teaserX" aria-label="Hide this message">✕</button>' +
+      '</div>' +
       '<button class="chat-fab" id="chatFab" data-open-chat aria-controls="chat"><span>✦</span><span class="label">Ask about Lakshmi</span></button>' +
       '<div class="chat" id="chat" role="dialog" aria-label="Chat about ' + NAME + '" hidden>' +
         '<div class="chat-head"><img src="assets/lv.jpg" alt="" />' +
           '<div><b>Ask about ' + NAME + '</b><span id="chatStatus">● AI assistant</span></div>' +
-          '<button class="chat-x" id="chatClose" aria-label="Close chat">✕</button></div>' +
+          '<button class="chat-x" id="chatMin" aria-label="Minimise chat" title="Minimise">–</button>' +
+          '<button class="chat-x" id="chatClose" aria-label="Close chat" title="Close">✕</button></div>' +
         '<div class="msgs" id="msgs" aria-live="polite"></div>' +
         '<div class="suggest" id="suggest"></div>' +
         '<form class="chat-form" id="chatForm">' +
@@ -139,7 +144,7 @@
   function setOffline() {
     offline = true;
     statusEl.textContent = '● Quick answers mode';
-    statusEl.style.color = '#fbbf24';
+    statusEl.style.color = '#b45309';
   }
 
   function renderAll() {
@@ -194,21 +199,50 @@
     input.focus();
   }
 
+  // ---------- Teaser, open, minimise, close ----------
+  var teaser = document.getElementById('chatTeaser');
+  var minBtn = document.getElementById('chatMin');
+  var TEASER_OFF = 'lv-teaser-off';
+
+  function hideTeaser(remember) {
+    teaser.hidden = true;
+    if (remember) { try { sessionStorage.setItem(TEASER_OFF, '1'); } catch (e) {} }
+  }
+  function setMin(on) {
+    chat.classList.toggle('min', on);
+    minBtn.textContent = on ? '▲' : '–';
+    minBtn.setAttribute('aria-label', on ? 'Expand chat' : 'Minimise chat');
+    minBtn.title = on ? 'Expand' : 'Minimise';
+    if (!on) setTimeout(function () { input.focus(); msgsEl.scrollTop = msgsEl.scrollHeight; }, 60);
+  }
   function open(e) {
     if (e) e.preventDefault();
+    hideTeaser(true);
     chat.hidden = false;
+    setMin(false);
     fab.style.display = 'none';
-    setTimeout(function () { input.focus(); }, 60);
   }
   function close() {
     chat.hidden = true;
+    chat.classList.remove('min');
     fab.style.display = '';
     fab.focus();
   }
 
   document.querySelectorAll('[data-open-chat]').forEach(function (el) { el.addEventListener('click', open); });
   document.getElementById('chatClose').addEventListener('click', close);
+  minBtn.addEventListener('click', function () { setMin(!chat.classList.contains('min')); });
+  // Clicking the slim bar of a minimised chat opens it again.
+  chat.querySelector('.chat-head').addEventListener('click', function (e) {
+    if (chat.classList.contains('min') && !e.target.closest('button')) setMin(false);
+  });
+  document.getElementById('teaserX').addEventListener('click', function () { hideTeaser(true); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !chat.hidden) close(); });
+
+  // Show the teaser a moment after the page loads, once per visit.
+  var teaserOff = false;
+  try { teaserOff = sessionStorage.getItem(TEASER_OFF) === '1'; } catch (e) {}
+  if (!teaserOff) setTimeout(function () { if (chat.hidden) teaser.hidden = false; }, 2000);
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
 
   // Opening the page from disk (file://) has no PHP: go straight to quick answers.
