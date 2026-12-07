@@ -5,7 +5,7 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html
-    - /bin/cp index.html projects.html experience.html contact.html $DEPLOYPATH/
+    - /bin/cp index.html projects.html experience.html education.html contact.html $DEPLOYPATH/
     - /bin/mkdir -p $DEPLOYPATH/assets $DEPLOYPATH/api
     - /bin/cp assets/lv.jpg assets/chat.js assets/site.css assets/site.js $DEPLOYPATH/assets/
     - /bin/cp api/chat.php api/profile.php api/config.sample.php api/.htaccess $DEPLOYPATH/api/
