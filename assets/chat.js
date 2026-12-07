@@ -71,7 +71,7 @@
   // The widget's HTML is added here so every page gets the same chat.
   if (!document.getElementById('chat')) {
     document.body.insertAdjacentHTML('beforeend',
-      '<button class="chat-fab" id="chatFab" data-open-chat aria-controls="chat"><span>✦</span><span class="label">Ask my AI</span></button>' +
+      '<button class="chat-fab" id="chatFab" data-open-chat aria-controls="chat"><span>✦</span><span class="label">Ask about Lakshmi</span></button>' +
       '<div class="chat" id="chat" role="dialog" aria-label="Chat about ' + NAME + '" hidden>' +
         '<div class="chat-head"><img src="assets/lv.jpg" alt="" />' +
           '<div><b>Ask about ' + NAME + '</b><span id="chatStatus">● AI assistant</span></div>' +
