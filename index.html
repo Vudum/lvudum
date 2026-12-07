@@ -125,6 +125,7 @@
     .badge.live{color:var(--a3);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
     .badge.live::before{content:"● "}
     .proj h3{margin:0;font-size:20px;letter-spacing:-.015em}
+    .proj .kind{margin:6px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--a1)}
     .proj .hook{color:var(--soft);font-size:14.5px;margin:8px 0 0}
     .proj ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--soft)}
     .proj ul li::before{content:"→ ";color:var(--mute)}
@@ -134,6 +135,11 @@
     .proj-links a{color:var(--a1)}
     .proj-links a:hover{text-decoration:underline;text-underline-offset:4px}
     .proj[hidden]{display:none}
+    .proj.compact{padding:22px}
+    .proj.compact .proj-top{margin-bottom:12px}
+    .proj.compact h3{font-size:18px}
+    .proj.compact .hook{font-size:14px}
+    .proj.compact .proj-links{margin-top:12px}
 
     /* EXPERIENCE */
     .timeline{position:relative;display:grid;gap:18px;padding-left:34px}
@@ -309,7 +315,7 @@
     <div class="stats">
       <div class="stat"><b>15+</b><span>years in tech</span></div>
       <div class="stat"><b>5</b><span>industry leaders worked with</span></div>
-      <div class="stat"><b>4</b><span>live products built on the side</span></div>
+      <div class="stat"><b>3</b><span>live products built on the side</span></div>
       <div class="stat"><b>5</b><span>certifications: PMP, PSM, PSPO, ISTQB, AWS</span></div>
     </div>
   </div>
@@ -353,6 +359,7 @@
         <article class="card proj feature reveal" data-type="personal" data-feature style="--accent:linear-gradient(90deg,#7c9cff,#c084fc)">
           <div class="proj-top"><span class="badge">Personal · AI</span><span class="badge live">Live</span></div>
           <h3>Scrum Simu: practise Scrum with an AI team</h3>
+          <p class="kind">Agentic application · multi-agent AI, voice, full stack</p>
           <p class="hook">You play Product Owner or Scrum Master. AI teammates (Scrum Master, PO, Developer, Tester) run real ceremonies with you by voice across three sprints: they talk, push back, do their work between meetings, and update a live Scrum board.</p>
           <ul>
             <li>Multi-agent design: each teammate is its own Claude agent, and a "Board Keeper" agent turns decisions into board changes</li>
@@ -366,6 +373,7 @@
         <article class="card proj reveal" data-type="personal" style="--accent:#34d399">
           <div class="proj-top"><span class="badge">Personal · Product</span><span class="badge live">Live</span></div>
           <h3>Mission → Product pipeline</h3>
+          <p class="kind">Static web application · runs entirely in the browser</p>
           <p class="hook">Type a mission statement as a stakeholder would, and watch it move through a full product development pipeline, from opportunity screening to concept, specs, system design and launch.</p>
           <ul><li>Based on <em>Product Design and Development</em> (Ulrich, Eppinger &amp; Yang)</li></ul>
           <div class="stack"><span>Product Mgmt</span><span>JavaScript</span><span>UX</span></div>
@@ -375,23 +383,17 @@
         <article class="card proj reveal" data-type="personal" style="--accent:#fbbf24">
           <div class="proj-top"><span class="badge">Personal · Small business</span><span class="badge live">Live</span></div>
           <h3>VPark: parking management</h3>
+          <p class="kind">Commercial parking app · full stack: front end, back end, database</p>
           <p class="hook">A complete system for a real parking business in Tirupati, India: check-in, WhatsApp tickets with live timers and QR codes, daily and monthly plans, and payment reminders.</p>
           <ul><li>Replaces paper tickets with a free WhatsApp flow</li><li>Automatic 60-day data clean-up</li></ul>
           <div class="stack"><span>PHP</span><span>MySQL</span><span>WhatsApp</span><span>cPanel</span></div>
           <div class="proj-links"><a href="/vpark/" target="_blank" rel="noopener">Visit site ↗</a><a href="https://github.com/Vudum/vpark" target="_blank" rel="noopener">Code ↗</a></div>
         </article>
 
-        <article class="card proj reveal" data-type="personal" style="--accent:#f472b6">
-          <div class="proj-top"><span class="badge">Personal · Web</span><span class="badge live">Live</span></div>
-          <h3>Merit &amp; Matter: law practice website</h3>
-          <p class="hook">Designed and built the website for a Tirupati-based High Court advocate: practice areas, credentials and contact, in a fast, responsive site.</p>
-          <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-          <div class="proj-links"><a href="/nirnaya/" target="_blank" rel="noopener">Visit site ↗</a></div>
-        </article>
-
         <article class="card proj reveal" data-type="personal" style="--accent:#7c9cff">
           <div class="proj-top"><span class="badge">Personal · AI</span></div>
           <h3>RAG chatbot for your documents</h3>
+          <p class="kind">AI application · retrieval-augmented generation</p>
           <p class="hook">Upload PDFs, Word or text files, or point it at a web page such as Confluence, then ask questions and get answers grounded in that content.</p>
           <div class="stack"><span>Python</span><span>LangChain</span><span>ChromaDB</span><span>Streamlit</span></div>
           <div class="proj-links"><a href="https://github.com/Vudum/Openai_RAG_Chatbot" target="_blank" rel="noopener">Code ↗</a></div>
@@ -400,48 +402,49 @@
         <article class="card proj reveal" data-type="personal" style="--accent:#c084fc">
           <div class="proj-top"><span class="badge">Personal · AI</span><span class="badge live">On this page</span></div>
           <h3>This portfolio's AI assistant</h3>
+          <p class="kind">Conversational AI · full stack: JavaScript front end, PHP back end</p>
           <p class="hook">The chat in the corner answers questions about my experience, grounded only in my real background, with guardrails, rate limits and a free offline mode.</p>
           <div class="stack"><span>Claude API</span><span>PHP</span><span>JavaScript</span></div>
           <div class="proj-links"><a href="#" data-open-chat>Ask it something →</a></div>
         </article>
 
         <!-- ACADEMIC -->
-        <article class="card proj reveal" data-type="academic" style="--accent:#34d399">
+        <article class="card proj compact reveal" data-type="academic" style="--accent:#34d399">
           <div class="proj-top"><span class="badge">Academic · Product</span></div>
           <h3>NutriPix: calorie tracker from a photo</h3>
-          <p class="hook">Estimates calories from food images with an image-analysis prototype; specs and prototypes driven by user interviews, surveys and market sizing.</p>
-          <div class="stack"><span>Python</span><span>OpenAI API</span><span>Streamlit</span><span>Research</span></div>
+          <p class="kind">AI prototype app · computer vision</p>
+          <p class="hook">Estimates calories from a food photo; built from user interviews, surveys and market sizing.</p>
           <div class="proj-links"><a href="https://github.com/Vudum/NutriPix" target="_blank" rel="noopener">Code ↗</a></div>
         </article>
-        <article class="card proj reveal" data-type="academic" style="--accent:#7c9cff">
+        <article class="card proj compact reveal" data-type="academic" style="--accent:#7c9cff">
           <div class="proj-top"><span class="badge">Academic · Strategy</span></div>
           <h3>PhotonIQ: SPAD LiDAR strategy</h3>
-          <p class="hook">Go-to-market and product strategy for a LiDAR sensor that cuts power and data while improving accuracy.</p>
-          <div class="stack"><span>Value Proposition Canvas</span><span>Business Model Canvas</span></div>
+          <p class="kind">Product strategy · go-to-market</p>
+          <p class="hook">Go-to-market plan for a LiDAR sensor that uses less power and data with better accuracy.</p>
         </article>
-        <article class="card proj reveal" data-type="academic" style="--accent:#c084fc">
+        <article class="card proj compact reveal" data-type="academic" style="--accent:#c084fc">
           <div class="proj-top"><span class="badge">Academic · UX</span></div>
           <h3>InnoFit: VR/AR fitness concept</h3>
-          <p class="hook">Requirements, mockups and UX workflows for a VR/AR fitness product, delivered as a validated concept with specs.</p>
-          <div class="stack"><span>Requirements</span><span>Mockups</span><span>UX</span></div>
+          <p class="kind">Product concept · requirements &amp; UX</p>
+          <p class="hook">Requirements, mockups and UX flows for a validated VR/AR fitness concept.</p>
         </article>
-        <article class="card proj reveal" data-type="academic" style="--accent:#f472b6">
+        <article class="card proj compact reveal" data-type="academic" style="--accent:#f472b6">
           <div class="proj-top"><span class="badge">Academic · Marketing</span></div>
           <h3>Peloton Vision: tech marketing</h3>
-          <p class="hook">SWOT, TAM/SAM/SOM and a KPI framework for taking a VR/AR fitness product to market.</p>
-          <div class="stack"><span>SWOT</span><span>Market sizing</span><span>KPIs</span></div>
+          <p class="kind">Marketing strategy · market analysis</p>
+          <p class="hook">SWOT, TAM/SAM/SOM and KPIs for launching a VR/AR fitness product.</p>
         </article>
-        <article class="card proj reveal" data-type="academic" style="--accent:#fbbf24">
+        <article class="card proj compact reveal" data-type="academic" style="--accent:#fbbf24">
           <div class="proj-top"><span class="badge">Academic · Project Mgmt</span></div>
           <h3>FoodLink: nonprofit app</h3>
-          <p class="hook">Project charter, $30K budget and WBS for a nonprofit food app, plus a donor dashboard and launch plan.</p>
-          <div class="stack"><span>Charter</span><span>Budget</span><span>WBS</span></div>
+          <p class="kind">Project plan · project management</p>
+          <p class="hook">Charter, $30K budget and WBS for a nonprofit food app, with donor dashboard and launch plan.</p>
         </article>
-        <article class="card proj reveal" data-type="academic" style="--accent:#34d399">
+        <article class="card proj compact reveal" data-type="academic" style="--accent:#34d399">
           <div class="proj-top"><span class="badge">Academic · ML</span></div>
           <h3>Predicting stock close prices</h3>
-          <p class="hook">A linear regression model that predicts the same-day close from the open, trained on a year of data.</p>
-          <div class="stack"><span>Python</span><span>scikit-learn</span><span>Regression</span></div>
+          <p class="kind">Machine learning model · regression</p>
+          <p class="hook">Linear regression predicting the same-day close from the open, on a year of data.</p>
         </article>
       </div>
     </div>
