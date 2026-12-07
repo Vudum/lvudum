@@ -65,10 +65,10 @@ function bump(string $file, int $limit): bool {
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 $ipKey = hash('sha256', $ip . date('YmdH'));
 if (!bump("$dataDir/ip-$ipKey", $perIpHour)) {
-    out(429, ['error' => "You've asked a lot of questions this hour. Please try again later, or use the Contact page to reach Lakshminarayana directly."]);
+    out(429, ['error' => "You've asked a lot of questions this hour. Please try again later, or use the Contact page to reach Lakshmi directly."]);
 }
 if (!bump("$dataDir/day-" . date('Ymd'), $dailyMax)) {
-    out(429, ['error' => "The assistant has reached today's limit. Please use the Contact page; Lakshminarayana will reply personally."]);
+    out(429, ['error' => "The assistant has reached today's limit. Please use the Contact page; Lakshmi will reply personally."]);
 }
 // Tidy old counter files now and then.
 if (random_int(1, 50) === 1) {
@@ -150,7 +150,7 @@ if ($status !== 200 || !is_array($res)) {
 }
 
 if (($res['stop_reason'] ?? '') === 'refusal') {
-    out(200, ['reply' => "I can't help with that one. I'm here to answer questions about Lakshminarayana's work, projects and skills."]);
+    out(200, ['reply' => "I can't help with that one. I'm here to answer questions about Lakshmi's work, projects and skills."]);
 }
 
 $reply = '';

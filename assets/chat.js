@@ -8,9 +8,9 @@
 
   var API = 'api/chat.php';
   var MAX_TURNS = 12;               // messages sent to the server per request
-  var STORE = 'lv-chat-v2';
+  var STORE = 'lv-chat-v3';
 
-  var NAME = 'Lakshminarayana';
+  var NAME = 'Lakshmi';
   var GREETING = "Hi! I'm an AI assistant trained on " + NAME + "'s CV. Do you have any questions about " + NAME + "'s experience, certifications, projects, or anything else?";
   var SUGGESTIONS = [
     'What leadership experience is there?',
