@@ -26,7 +26,7 @@
       a: NAME + " is a GNSS Engineer working for Apple through OSI in Austin, Texas (since April 2025), running GNSS fitness and drive tests on iOS builds and working with NovAtel Inertial Explorer and professional GNSS reference equipment." },
     { k: ['gnss', 'gps', 'location', 'u-blox', 'ublox', 'spirent', 'novatel', 'firmware'],
       a: "GNSS is a core strength. At u-blox in Finland (2023–2024), " + NAME + " was Release Manager, Scrum Master and Test Lead for GNSS firmware, building Spirent simulator scenarios and analysing GNSS logs. Today the work continues at Apple, testing iOS location performance." },
-    { k: ['ai', 'agent', 'claude', 'llm', 'chatbot', 'rag', 'mcp', 'scrum simu', 'aiscrum'],
+    { k: ['ai', 'agent', 'tool', 'claude', 'llm', 'chatbot', 'rag', 'mcp', 'scrum simu', 'aiscrum'],
       a: "Highlights:\n• Scrum Simu: practise Scrum by voice with a team of Claude AI agents, with the board run as an MCP server (lvudum.com/aiscrum/)\n• A RAG chatbot that answers questions from your PDFs, Word files or web pages (github.com/Vudum/Openai_RAG_Chatbot)\n• NutriPix: calorie estimates from food photos\n• This assistant you're chatting with" },
     { k: ['project', 'built', 'build', 'portfolio', 'side', 'personal', 'vpark', 'parking', 'pipeline', 'full stack', 'agentic'],
       a: "Personal projects, most of them live:\n• Scrum Simu: an AI Scrum team you talk to (lvudum.com/aiscrum/)\n• Mission → Product: type a mission, watch a product pipeline unfold (lvudum.com/pm-pipeline/)\n• VPark: parking management with WhatsApp tickets for a real business (lvudum.com/vpark/)\n• A RAG document chatbot (on GitHub)" },
@@ -51,7 +51,7 @@
     { k: ['contact', 'email', 'reach', 'linkedin', 'talk', 'call'],
       a: "The easiest way is the contact form at the bottom of this page, or LinkedIn: linkedin.com/in/lakshminarayana-vudum-75709288" },
     { k: ['experience', 'background', 'career', 'years', 'who', 'about', 'summary'],
-      a: NAME + " has 15+ years in tech: test leadership at GE Healthcare and KaVo Kerr, quality program management at Intel, GNSS release management at u-blox, and now GNSS engineering for Apple. Add a master's in Engineering & Technology Management (GPA 4.0) and a set of AI-powered side projects." }
+      a: NAME + " has 8 years in leadership roles, running projects, programs and quality programs at GE Healthcare, KaVo Kerr, Intel and u-blox, and now works on GNSS for Apple. Today " + NAME + " also builds AI-powered tools and drives them end to end, from idea to launch." }
   ];
 
   function offlineAnswer(q) {
