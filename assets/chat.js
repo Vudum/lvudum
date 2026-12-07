@@ -8,22 +8,24 @@
 
   var API = 'api/chat.php';
   var MAX_TURNS = 12;               // messages sent to the server per request
-  var STORE = 'lv-chat-v1';
+  var STORE = 'lv-chat-v2';
 
   var NAME = 'Lakshminarayana';
-  var GREETING = "Hi! I'm " + NAME + "'s AI assistant. Ask me about experience, projects, skills, or what kind of role would be a good fit.";
+  var GREETING = "Hi! I'm an AI assistant trained on " + NAME + "'s CV. Do you have any questions about " + NAME + "'s experience, certifications, projects, or anything else?";
   var SUGGESTIONS = [
+    'What leadership experience is there?',
     'What does ' + NAME + ' do today?',
+    'Which degrees and certifications?',
     'Tell me about the AI projects',
-    'What GNSS experience is there?',
-    'Is ' + NAME + ' open to new roles?',
-    'Which certifications?'
+    'Is ' + NAME + ' open to new roles?'
   ];
 
   // ---------- Offline answers (used when the AI endpoint is unavailable) ----------
   var KB = [
     { k: ['today', 'current', 'now', 'apple', 'osi', 'job', 'lead', 'connectivity'],
-      a: NAME + " is a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025). The role covers leading GNSS fitness and drive testing on iOS, leading day-to-day execution and a team of OSI engineers, high-level GNSS data analysis, and automating test data validation with Python and AI (Claude)." },
+      a: NAME + " is a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025):\n• Leads a team of OSI engineers: day-to-day task execution, unblocking work and technical help\n• Point of contact for OSI Engineering on the project\n• Leads GNSS fitness and drive testing on iOS, plus high-level GNSS data analysis\n• Automates test data validation with Python and AI (Claude)" },
+    { k: ['leadership', 'leader', 'leading', 'team', 'manage people', 'independen', 'strength'],
+      a: NAME + " has 8 years in leadership roles and works independently, end to end:\n• OSI Engineering for Apple: leads a team of engineers, day-to-day execution, unblocking and technical help; point of contact for OSI\n• u-blox: Release Manager, Scrum Master and Test Lead for GNSS firmware\n• Intel: quality program management\n• GE Healthcare and KaVo Kerr: test lead for medical and dental products\nBacked by PMP, PSM and PSPO certifications and two master's degrees." },
     { k: ['gnss', 'gps', 'location', 'u-blox', 'ublox', 'spirent', 'novatel', 'firmware'],
       a: "GNSS is a core strength. At u-blox in Finland (2023–2024), " + NAME + " was Release Manager, Scrum Master and Test Lead for GNSS firmware, building Spirent simulator scenarios and analysing GNSS logs. Today the work continues at Apple, testing iOS location performance." },
     { k: ['ai', 'agent', 'tool', 'claude', 'llm', 'chatbot', 'rag', 'mcp', 'scrum simu', 'aiscrum'],
@@ -35,9 +37,9 @@
     { k: ['health', 'medical', 'ge', 'kavo', 'kerr', 'dental', 'regulat'],
       a: "At GE Healthcare and KaVo Kerr, " + NAME + " led testing across hardware and software for medical and dental products, in regulated environments covering device, mobile and cloud components." },
     { k: ['cert', 'pmp', 'psm', 'pspo', 'istqb', 'aws'],
-      a: "Certifications: PMP, Professional Scrum Master (PSM), Professional Scrum Product Owner I (PSPO I), ISTQB Foundation, and AWS Certified Cloud Practitioner." },
-    { k: ['educat', 'degree', 'study', 'university', 'master', 'gpa', 'portland', 'psu'],
-      a: "Education:\n• M.S., Engineering & Technology Management, Portland State University (2025, GPA 4.0)\n• Graduate Certificate in Product Management, Portland State (2025)\n• M.Eng., Information Technology, Metropolia UAS, Finland (2020)\n• B.Tech., Electronics, Instrumentation & Control Engineering, Sri Venkateswara University (2006)" },
+      a: "Five certifications: PMP (Project Management Professional), Professional Scrum Master (PSM), Professional Scrum Product Owner I (PSPO I), ISTQB Foundation, and AWS Certified Cloud Practitioner. Plus two master's degrees: an M.S. in Engineering & Technology Management (GPA 4.0) and an M.Eng. in Information Technology." },
+    { k: ['educat', 'degree', 'degrees', 'study', 'university', 'master', 'gpa', 'portland', 'psu', 'qualif'],
+      a: "Two master's degrees, plus product management training:\n• M.S., Engineering & Technology Management, Portland State University (2025, GPA 4.0)\n• Graduate Certificate in Product Management, Portland State (2025)\n• M.Eng., Information Technology, Metropolia UAS, Finland (2020)\n• B.Tech., Electronics, Instrumentation & Control Engineering, Sri Venkateswara University (2006)\nCertifications: PMP, PSM, PSPO I, ISTQB Foundation, AWS Cloud Practitioner." },
     { k: ['role', 'hire', 'hiring', 'open', 'available', 'opportunit', 'fit', 'looking'],
       a: NAME + " is open to Product, Program and Quality leadership roles, especially where hardware, firmware or regulated software meets a product that has to ship reliably. The best next step is the Contact page (lvudum.com/contact.html) or LinkedIn." },
     { k: ['product', 'pm', 'strategy', 'market'],
@@ -51,7 +53,7 @@
     { k: ['contact', 'email', 'reach', 'linkedin', 'talk', 'call'],
       a: "The easiest way is the Contact page (lvudum.com/contact.html), or LinkedIn: linkedin.com/in/lakshminarayana-vudum-75709288" },
     { k: ['experience', 'background', 'career', 'years', 'who', 'about', 'summary'],
-      a: NAME + " has 8 years in leadership roles, running projects, programs and quality programs at GE Healthcare, KaVo Kerr, Intel and u-blox, and now works on GNSS for Apple. Today " + NAME + " also builds AI-powered tools and drives them end to end, from idea to launch." }
+      a: NAME + " has 8 years in leadership roles: leading teams, releases and quality programs at GE Healthcare, KaVo Kerr, Intel and u-blox, and now leading a team of OSI engineers for Apple as Lead Connectivity Engineer. PMP-certified, with two master's degrees, " + NAME + " also builds AI-powered tools end to end, from idea to launch." }
   ];
 
   function offlineAnswer(q) {
@@ -62,7 +64,7 @@
       if (n > score) { score = n; best = e; }
     });
     if (best) return best.a;
-    return "I don't have a good answer for that one. Try asking about experience, projects, skills or certifications, or send " + NAME + " a note on the Contact page (lvudum.com/contact.html).";
+    return "I don't have a good answer for that one. Try asking about leadership experience, the current role, degrees and certifications, or projects, or send " + NAME + " a note on the Contact page (lvudum.com/contact.html).";
   }
 
   // ---------- DOM ----------
