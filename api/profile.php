@@ -34,7 +34,7 @@ Experience
 - Lead Connectivity Engineer, OSI Engineering (client: Apple, Field Design Engineering), Austin, TX, April 2025 – present: leads a team of OSI engineers and their day-to-day task execution; unblocks work and helps the team technically; point of contact for OSI Engineering on the project; performs testing and high-level GNSS data analysis; leads GNSS fitness and drive test execution on iOS platforms, including build flashing and smoke testing; works with Apple's DRIs and GNSS fitness testers to run test cases from the test plan; processes logs and does post-analysis to find and resolve issues, balancing field and lab work; interviews and hires engineers, building and scaling the team to project needs; developed Python scripts with AI tools (Claude) to automate test data validation and test setup verification.
 - Also works with NovAtel Inertial Explorer and NovAtel GNSS equipment for fitness and drive tests.
 - Release Manager / Scrum Master / Test Lead, u-blox, Finland, April 2023 – May 2024: release management for GNSS firmware; Scrum Master and test leadership; Spirent simulator scenarios; GNSS log capture and analysis.
-- Intel: led quality program management; automated triage using Python and Selenium.
+- Intel, August 2018 – March 2023: led quality program management; automated triage using Python and Selenium.
 - GE Healthcare and KaVo Kerr (from 2010): test leadership across hardware and software for medical and dental products, including regulatory, mobile and cloud aspects.
 
 Education

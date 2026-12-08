@@ -33,7 +33,7 @@
     { k: ['project', 'built', 'build', 'portfolio', 'side', 'personal', 'vpark', 'parking', 'pipeline', 'full stack', 'agentic'],
       a: "Personal projects, most of them live:\n• Scrum Simu: an AI Scrum team you talk to (lvudum.com/aiscrum/)\n• Mission → Product: type a mission, watch a product pipeline unfold (lvudum.com/pm-pipeline/)\n• VPark: parking management with WhatsApp tickets for a real business (lvudum.com/vpark/)\n• A RAG document chatbot (on GitHub)" },
     { k: ['intel', 'triage', 'selenium', 'automation', 'python'],
-      a: "At Intel, " + NAME + " automated triage and ran quality programs using Python and Selenium. That hands-on scripting continues today in personal projects (Python, PHP, JavaScript)." },
+      a: "At Intel (August 2018 – March 2023), " + NAME + " automated triage and ran quality programs using Python and Selenium. That hands-on scripting continues today in personal projects (Python, PHP, JavaScript)." },
     { k: ['health', 'medical', 'ge', 'kavo', 'kerr', 'dental', 'regulat'],
       a: "At GE Healthcare and KaVo Kerr, " + NAME + " led testing across hardware and software for medical and dental products, in regulated environments covering device, mobile and cloud components." },
     { k: ['cert', 'pmp', 'psm', 'pspo', 'istqb', 'aws'],
