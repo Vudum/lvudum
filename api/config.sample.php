@@ -5,9 +5,9 @@ return [
     // From https://platform.claude.com/ → API keys
     'anthropic_api_key' => '',
 
-    // claude-opus-5-5 gives the best answers (about 1 US cent per question).
-    // claude-haiku-5-5 is about 40x cheaper and fine for short factual answers.
-    'model' => 'claude-opus-5-5',
+    // claude-haiku-5-5: fast and very cheap (about 0.03 US cents per question).
+    // claude-opus-5-5 gives more polished answers (about 1 US cent per question).
+    'model' => 'claude-haiku-5-5',
 
     // Limits that keep the bill predictable.
     'per_ip_per_hour' => 20,   // questions one visitor can ask per hour

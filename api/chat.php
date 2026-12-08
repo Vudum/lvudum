@@ -35,7 +35,7 @@ $apiKey = trim((string)($config['anthropic_api_key'] ?? ''));
 if ($apiKey === '') {
     out(503, ['error' => 'Chat is not configured']);
 }
-$model       = (string)($config['model'] ?? 'claude-opus-5-5');
+$model       = (string)($config['model'] ?? 'claude-haiku-5-5');
 $perIpHour   = (int)($config['per_ip_per_hour'] ?? 20);
 $dailyMax    = (int)($config['daily_max'] ?? 300);
 
