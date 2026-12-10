@@ -8,14 +8,11 @@
 
   var API = 'api/chat.php';
   var MAX_TURNS = 12;               // messages sent to the server per request
-  var STORE = 'lv-chat-v5';
+  var STORE = 'lv-chat-v6';
 
   var NAME = 'Lakshmi';
-  var GREETING = "Hi, I'm Lakshmi 👋 Well, an AI version of me, trained on my CV. Do you have any questions about my experience, certifications, projects, or anything else?";
+  var GREETING = "Hi, I'm Lakshmi 👋 Well, an AI version of me. Do you have any questions about my experience, certifications, projects, or anything else?";
   var SUGGESTIONS = [
-    'What leadership experience do you have?',
-    'What do you do today?',
-    'Which degrees and certifications do you have?',
     'Tell me about your AI projects',
     'Are you open to new roles?'
   ];
