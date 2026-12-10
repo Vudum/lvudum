@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projects — Lakshminarayana Vudum</title>
-  <meta name="description" content="AI apps and tools built by Lakshminarayana Vudum: an agentic Scrum simulator, a full-stack parking app, and more." />
+  <meta name="description" content="AI products led and built by Lakshminarayana Vudum: a multi-agent Scrum simulator, AI test automation at work, a RAG chatbot and more." />
   <meta property="og:title" content="Projects — Lakshminarayana Vudum">
-  <meta property="og:description" content="AI apps and tools built by Lakshminarayana Vudum: an agentic Scrum simulator, a full-stack parking app, and more.">
+  <meta property="og:description" content="AI products led and built by Lakshminarayana Vudum: a multi-agent Scrum simulator, AI test automation at work, a RAG chatbot and more.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lvudum.com/projects.html">
   <meta property="og:image" content="https://lvudum.com/assets/lv.jpg">
@@ -48,29 +48,66 @@
     <section class="page-head">
       <div class="wrap">
         <div class="kicker mono">Projects</div>
-        <h1>Things I've <span class="serif grad">built.</span></h1>
-        <p class="lede">AI apps and tools I've designed and shipped myself, plus product work from my master's.</p>
+        <h1>AI products I've <span class="serif grad">led and built.</span></h1>
+        <p class="lede">From AI automation in my day job to a multi-agent app that's live today, I take AI tools <strong>from idea to launch</strong>: scoping, building and shipping. Plus product work from my master's.</p>
       </div>
     </section>
     <section class="block">
       <div class="wrap">
         <div class="block-head">
           <div class="tabs" role="tablist" aria-label="Filter projects">
-            <button class="tab" role="tab" aria-selected="false" data-filter="all">All</button>
-            <button class="tab" role="tab" aria-selected="true" data-filter="personal">Personal</button>
+            <button class="tab" role="tab" aria-selected="true" data-filter="ai">AI</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="personal">Personal</button>
             <button class="tab" role="tab" aria-selected="false" data-filter="academic">Academic</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="all">All</button>
           </div>
         </div>
         <div class="projects">
-          <article class="card lift proj reveal" data-type="personal" style="--accent:linear-gradient(90deg,#4f46e5,#9333ea)">
+          <article class="card lift proj reveal" data-type="ai personal" style="--accent:linear-gradient(90deg,#4f46e5,#9333ea)">
             <div class="proj-top"><span class="badge">Personal · AI</span><span class="badge live">Live</span></div>
             <h3>Scrum Simu</h3>
             <p class="kind">Agentic application · multi-agent AI, voice, full stack</p>
-            <p class="hook">Practise Scrum by voice with a team of AI agents that plan, push back and run every ceremony with you.</p>
+            <p class="hook">Practise Scrum by voice with a team of AI agents that plan, push back and run every ceremony with you across three sprints.</p>
+            <p class="role"><b>My role:</b> product owner and builder, from concept and agent design to launch, with a daily cost cap and a free mode.</p>
             <div class="stack"><span>Claude API</span><span>MCP</span><span>Python</span><span>Flask</span></div>
             <div class="proj-links"><a href="/aiscrum/" target="_blank" rel="noopener">Try it live ↗</a><a href="https://github.com/Vudum/aiscrum" target="_blank" rel="noopener">Code ↗</a></div>
           </article>
-          <article class="card lift proj reveal" data-type="personal" style="--accent:#d97706">
+          <article class="card lift proj reveal" data-type="ai" style="--accent:#0d9488">
+            <div class="proj-top"><span class="badge">Work · AI</span></div>
+            <h3>AI Test Automation</h3>
+            <p class="kind">Current role · test data validation</p>
+            <p class="hook">Python + Claude automation that validates test data and checks test setups, cutting manual effort every test cycle.</p>
+            <p class="role"><b>My role:</b> designed and built it for my team.</p>
+            <div class="stack"><span>Claude</span><span>Python</span></div>
+          </article>
+          <article class="card lift proj reveal" data-type="ai personal" style="--accent:#4f46e5">
+            <div class="proj-top"><span class="badge">Personal · AI</span></div>
+            <h3>RAG Document Chatbot</h3>
+            <p class="kind">AI application · retrieval-augmented generation</p>
+            <p class="hook">Ask questions of your PDFs, Word files or web pages (such as Confluence) and get answers grounded in them.</p>
+            <p class="role"><b>My role:</b> designed and built it end to end.</p>
+            <div class="stack"><span>Python</span><span>LangChain</span><span>ChromaDB</span><span>Streamlit</span></div>
+            <div class="proj-links"><a href="https://github.com/Vudum/Openai_RAG_Chatbot" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
+          <article class="card lift proj reveal" data-type="ai personal" style="--accent:#9333ea">
+            <div class="proj-top"><span class="badge">Personal · AI</span><span class="badge live">On this site</span></div>
+            <h3>Portfolio AI Assistant</h3>
+            <p class="kind">Conversational AI · JavaScript front end, PHP back end</p>
+            <p class="hook">The chat in the corner. It answers questions about my work, with guardrails, rate limits and an offline mode.</p>
+            <p class="role"><b>My role:</b> designed, built and run it.</p>
+            <div class="stack"><span>Claude API</span><span>PHP</span></div>
+            <div class="proj-links"><a href="#" data-open-chat>Ask it something →</a></div>
+          </article>
+          <article class="card lift proj reveal" data-type="ai academic" style="--accent:#db2777">
+            <div class="proj-top"><span class="badge">Academic · AI</span></div>
+            <h3>NutriPix</h3>
+            <p class="kind">AI prototype app · computer vision · team project</p>
+            <p class="hook">Estimates calories from a food photo, specified from user interviews, surveys and market sizing.</p>
+            <p class="role"><b>My role:</b> led requirements gathering and the design of mockups and prototypes.</p>
+            <div class="stack"><span>OpenAI API</span><span>Python</span><span>Streamlit</span></div>
+            <div class="proj-links"><a href="https://github.com/Vudum/NutriPix" target="_blank" rel="noopener">Code ↗</a></div>
+          </article>
+          <article class="card lift proj reveal" data-type="personal" hidden style="--accent:#d97706">
             <div class="proj-top"><span class="badge">Personal · Business</span><span class="badge live">Live</span></div>
             <h3>VPark</h3>
             <p class="kind">Commercial parking app · full stack: front end, back end, database</p>
@@ -78,36 +115,13 @@
             <div class="stack"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div>
             <div class="proj-links"><a href="/vpark/" target="_blank" rel="noopener">Visit site ↗</a><a href="https://github.com/Vudum/vpark" target="_blank" rel="noopener">Code ↗</a></div>
           </article>
-          <article class="card lift proj reveal" data-type="personal" style="--accent:#0d9488">
+          <article class="card lift proj reveal" data-type="personal" hidden style="--accent:#0d9488">
             <div class="proj-top"><span class="badge">Personal · Product</span><span class="badge live">Live</span></div>
             <h3>Mission → Product</h3>
             <p class="kind">Static web application · runs entirely in the browser</p>
             <p class="hook">Type a mission statement and watch it become a product, stage by stage. Based on the book <em>Product Design and Development</em> (Ulrich, Eppinger &amp; Yang).</p>
             <div class="stack"><span>JavaScript</span><span>Product Mgmt</span></div>
             <div class="proj-links"><a href="/pm-pipeline/" target="_blank" rel="noopener">Try it live ↗</a></div>
-          </article>
-          <article class="card lift proj reveal" data-type="personal" style="--accent:#4f46e5">
-            <div class="proj-top"><span class="badge">Personal · AI</span></div>
-            <h3>RAG Document Chatbot</h3>
-            <p class="kind">AI application · retrieval-augmented generation</p>
-            <p class="hook">Ask questions of your PDFs, Word files or web pages and get answers grounded in them.</p>
-            <div class="stack"><span>Python</span><span>LangChain</span><span>Streamlit</span></div>
-            <div class="proj-links"><a href="https://github.com/Vudum/Openai_RAG_Chatbot" target="_blank" rel="noopener">Code ↗</a></div>
-          </article>
-          <article class="card lift proj reveal" data-type="personal" style="--accent:#9333ea">
-            <div class="proj-top"><span class="badge">Personal · AI</span><span class="badge live">On this site</span></div>
-            <h3>Portfolio AI Assistant</h3>
-            <p class="kind">Conversational AI · full stack: JavaScript front end, PHP back end</p>
-            <p class="hook">The chat in the corner. It answers questions about my work, with guardrails and rate limits.</p>
-            <div class="stack"><span>Claude API</span><span>PHP</span></div>
-            <div class="proj-links"><a href="#" data-open-chat>Ask it something →</a></div>
-          </article>
-          <article class="card lift proj reveal" data-type="academic" hidden style="--accent:#0d9488">
-            <div class="proj-top"><span class="badge">Academic · Product</span></div>
-            <h3>NutriPix</h3>
-            <p class="kind">AI prototype app · computer vision</p>
-            <p class="hook">Estimates calories from a food photo; built from user interviews, surveys and market sizing.</p>
-            <div class="proj-links"><a href="https://github.com/Vudum/NutriPix" target="_blank" rel="noopener">Code ↗</a></div>
           </article>
           <article class="card lift proj reveal" data-type="academic" hidden style="--accent:#4f46e5">
             <div class="proj-top"><span class="badge">Academic · Strategy</span></div>

@@ -8,7 +8,7 @@
 
   var API = 'api/chat.php';
   var MAX_TURNS = 12;               // messages sent to the server per request
-  var STORE = 'lv-chat-v4';
+  var STORE = 'lv-chat-v5';
 
   var NAME = 'Lakshmi';
   var GREETING = "Hi, I'm Lakshmi 👋 Well, an AI version of me, trained on my CV. Do you have any questions about my experience, certifications, projects, or anything else?";
@@ -23,17 +23,17 @@
   // ---------- Offline answers (used when the AI endpoint is unavailable). Written as Lakshmi. ----------
   var KB = [
     { k: ['today', 'current', 'now', 'apple', 'osi', 'job', 'lead', 'connectivity'],
-      a: "I'm a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025):\n• I lead a team of OSI engineers: day-to-day task execution, unblocking work and technical help\n• I'm the point of contact for OSI Engineering on the project\n• I lead GNSS fitness and drive testing on iOS, and do high-level GNSS data analysis\n• I automate test data validation with Python and AI (Claude)" },
+      a: "I'm a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025):\n• I lead the GNSS validation program on iOS, leading 20 direct and indirect team members and collaborating with Apple's DRIs\n• I built Python + Claude automation for test data validation and setup verification" },
     { k: ['leadership', 'leader', 'leading', 'team', 'manage people', 'independen', 'strength'],
-      a: "I have 8 years in leadership roles, and I'm comfortable working independently, end to end:\n• OSI Engineering for Apple: I lead a team of engineers, day-to-day execution, unblocking and technical help, and I'm the point of contact for OSI\n• u-blox: Release Manager, Scrum Master and Test Lead for GNSS firmware\n• Intel: quality program management\n• GE Healthcare and KaVo Kerr: test lead for medical and dental products\nI also hold PMP, PSM and PSPO certifications and two master's degrees." },
+      a: "I have 8 years in leadership roles, mostly running programs:\n• Apple (via OSI): I lead 20 direct and indirect team members in validation\n• u-blox: I led GNSS firmware releases with 25 direct and indirect team members\n• Intel: I led a driver triage and quality program with 50 direct and indirect team members, with metrics and dashboards\nI'm PMP, PSM and PSPO certified." },
     { k: ['gnss', 'gps', 'location', 'u-blox', 'ublox', 'spirent', 'novatel', 'firmware'],
-      a: "GNSS is one of my core strengths. At u-blox in Finland (2023–2024) I was Release Manager, Scrum Master and Test Lead for GNSS firmware, building Spirent simulator scenarios and analysing GNSS logs. Today I continue that work for Apple, leading GNSS fitness and drive testing on iOS." },
+      a: "GNSS is one of my core strengths. At u-blox in Finland (2023–2024) I led GNSS firmware releases with 25 direct and indirect team members, building Spirent simulator scenarios and analysing GNSS logs. Today I continue that work for Apple, leading GNSS fitness and drive testing on iOS." },
     { k: ['ai', 'agent', 'tool', 'claude', 'llm', 'chatbot', 'rag', 'mcp', 'scrum simu', 'aiscrum'],
       a: "Some AI tools I've built:\n• Scrum Simu: practise Scrum by voice with a team of Claude AI agents, with the board run as an MCP server (lvudum.com/aiscrum/)\n• A RAG chatbot that answers questions from your PDFs, Word files or web pages (github.com/Vudum/Openai_RAG_Chatbot)\n• NutriPix: calorie estimates from food photos\n• This assistant you're chatting with" },
     { k: ['project', 'built', 'build', 'portfolio', 'side', 'personal', 'vpark', 'parking', 'pipeline', 'full stack', 'agentic'],
       a: "My personal projects, most of them live:\n• Scrum Simu: an AI Scrum team you talk to (lvudum.com/aiscrum/)\n• VPark: a full-stack parking app running a real business (lvudum.com/vpark/)\n• Mission → Product: type a mission, watch a product pipeline unfold (lvudum.com/pm-pipeline/)\n• A RAG document chatbot (on GitHub)" },
     { k: ['intel', 'triage', 'selenium', 'automation', 'python'],
-      a: "At Intel (August 2018 – March 2023) I led quality program management and automated triage with Python and Selenium. I still script hands-on today, in Python, PHP and JavaScript." },
+      a: "At Intel (August 2018 – March 2023) I was Defect Manager, then Quality Program Manager leading a driver triage and quality program with 50 direct and indirect team members, with dashboards and Python/Selenium automation. I still script hands-on today, in Python, PHP and JavaScript." },
     { k: ['health', 'medical', 'ge', 'kavo', 'kerr', 'dental', 'regulat'],
       a: "At GE Healthcare and KaVo Kerr I led testing across hardware and software for medical and dental products, in regulated environments covering device, mobile and cloud components." },
     { k: ['cert', 'pmp', 'psm', 'pspo', 'istqb', 'aws'],
@@ -41,19 +41,19 @@
     { k: ['educat', 'degree', 'degrees', 'study', 'university', 'master', 'gpa', 'portland', 'psu', 'qualif'],
       a: "I have two master's degrees, plus product management training:\n• M.S., Engineering & Technology Management, Portland State University (2025, GPA 4.0)\n• Graduate Certificate in Product Management, Portland State (2025)\n• M.Eng., Information Technology, Metropolia UAS, Finland (2020)\n• B.Tech., Electronics, Instrumentation & Control Engineering, Sri Venkateswara University (2006)\nCertifications: PMP, PSM, PSPO I, ISTQB Foundation, AWS Cloud Practitioner." },
     { k: ['role', 'hire', 'hiring', 'open', 'available', 'opportunit', 'fit', 'looking'],
-      a: "Yes, I'm open to Product, Program and Quality leadership roles, especially where hardware, firmware or regulated software meets a product that has to ship reliably. The best next step is to reach me on the Contact page (lvudum.com/contact.html) or LinkedIn." },
+      a: "Yes, I'm open to Program, Product and Project management roles, especially on AI products or where hardware and firmware meet a product that has to ship reliably. The best next step is to reach me on the Contact page (lvudum.com/contact.html) or LinkedIn." },
     { k: ['product', 'pm', 'strategy', 'market'],
       a: "On the product side, I have a Graduate Certificate in Product Management and did projects in user research, market sizing (TAM/SAM/SOM), value proposition and business model canvases, and go-to-market, for example NutriPix, PhotonIQ and my Mission → Product pipeline." },
     { k: ['scrum', 'agile', 'program', 'release', 'manage'],
-      a: "I've run teams as Scrum Master and Release Manager (u-blox), managed quality programs (Intel), and I hold PMP, PSM and PSPO certifications. I'm comfortable with Scrum, Kanban, risk, metrics and stakeholder communication." },
+      a: "I've led releases with 25 direct and indirect team members (u-blox) and a triage and quality program with 50 direct and indirect team members (Intel), and I hold PMP, PSM and PSPO certifications. I'm comfortable with Scrum, Kanban, risk, metrics and stakeholder communication." },
     { k: ['skill', 'tool', 'stack', 'tech', 'language'],
       a: "My skills: QA strategy and test leadership, release and program management, Scrum/Kanban, product discovery and strategy. Technically: Python, Selenium, PHP, JavaScript, data analysis, GNSS tooling (Spirent, NovAtel), and AI agents with the Claude API and MCP." },
     { k: ['hobby', 'hobbies', 'free time', 'fun', 'badminton', 'travel'],
-      a: "Outside work I enjoy badminton and travelling." },
+      a: "I keep this chat to my professional background. Ask me about my experience, projects or certifications." },
     { k: ['contact', 'email', 'reach', 'linkedin', 'talk', 'call'],
       a: "The easiest way to reach me is the Contact page (lvudum.com/contact.html), or LinkedIn: linkedin.com/in/lakshminarayana-vudum-75709288" },
     { k: ['experience', 'background', 'career', 'years', 'who', 'about', 'summary'],
-      a: "I have 8 years in leadership roles: leading teams, releases and quality programs at GE Healthcare, KaVo Kerr, Intel and u-blox, and now leading a team of OSI engineers for Apple as Lead Connectivity Engineer. I'm PMP-certified with two master's degrees, and I also build AI-powered tools end to end, from idea to launch." }
+      a: "I'm a program and product leader with 8 years in leadership roles: releases with 25 direct and indirect team members at u-blox, a quality program with 50 direct and indirect team members at Intel, and now validation with 20 direct and indirect team members for Apple (via OSI). I'm PMP-certified with two master's degrees, and I ship my own AI products end to end." }
   ];
 
   function offlineAnswer(q) {

@@ -36,15 +36,15 @@
   function filter(f) {
     tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x.dataset.filter === f)); });
     projs.forEach(function (p) {
-      p.hidden = !(f === 'all' || p.dataset.type === f);
+      p.hidden = !(f === 'all' || (' ' + p.dataset.type + ' ').indexOf(' ' + f + ' ') > -1);
       if (!p.hidden) p.classList.add('in');
     });
   }
   if (tabs.length) {
     tabs.forEach(function (t) { t.addEventListener('click', function () { filter(t.dataset.filter); }); });
-    // Personal projects show first; projects.html#academic or #all opens another tab.
+    // AI projects show first; projects.html#personal, #academic or #all opens another tab.
     var h = location.hash.slice(1);
-    filter(h === 'academic' || h === 'all' ? h : 'personal');
+    filter(['personal', 'academic', 'all'].indexOf(h) > -1 ? h : 'ai');
   }
 
   // Contact form (Web3Forms) with inline messages
