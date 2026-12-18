@@ -20,7 +20,7 @@
   // ---------- Offline answers (used when the AI endpoint is unavailable). Written as Lakshmi. ----------
   var KB = [
     { k: ['today', 'current', 'now', 'apple', 'osi', 'job', 'lead', 'connectivity'],
-      a: "I'm a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025):\n• I lead a team of up to 20 OSI engineers who validate GNSS on iOS, reporting results to Apple's DRIs\n• I built Python + Claude automation that checks test data and setups, cutting manual review and catching issues manual checks miss" },
+      a: "I'm a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025):\n• I lead up to 20 OSI engineers who validate the GNSS system on iOS\n• I built Python + Claude automation that checks test data and setups, cutting manual review and catching issues manual checks miss" },
     { k: ['leadership', 'leader', 'leading', 'team', 'manage people', 'independen', 'strength'],
       a: "I have 8 years in leadership roles, mostly running programs:\n• Apple (via OSI): I lead a team of up to 20 OSI engineers who validate GNSS on iOS\n• u-blox: I led GNSS firmware releases with up to 25 team members\n• Intel: I led a driver triage and quality program with up to 50 team members, with metrics and dashboards\nI'm PMP, PSM and PSPO certified." },
     { k: ['gnss', 'gps', 'location', 'u-blox', 'ublox', 'spirent', 'novatel', 'firmware'],

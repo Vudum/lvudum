@@ -40,19 +40,19 @@ Summary
 
 Experience
 - OSI Engineering (client: Apple), Austin, TX, April 2025 – present. Lead of the OSI GNSS validation team (title, only if asked: Lead Connectivity Engineer):
-  - Leads a team of up to 20 OSI engineers who validate GNSS on iOS for Apple: plans, schedules and tracks their field and lab testing and reports results to Apple's DRIs. Apple owns the validation program itself; never say Lakshmi leads Apple's validation program.
+  - Leads up to 20 OSI engineers who validate the GNSS system on iOS for Apple. Apple owns the validation program itself; never say Lakshmi leads Apple's validation program.
   - Built Python + Claude automation that checks test data and test setups: it cuts manual review time and catches issues that manual checks miss. Call it "automation"; don't describe it as an agent.
   - Builds my own AI-powered tools for day-to-day work (for example validating test data and checking test setups), so repetitive checks run automatically and I can focus on leading the program. Don't describe internal tool names or details; say they're internal.
   - Point of contact for OSI Engineering on the project; collaborates with Apple's DRIs and GNSS fitness testers to align execution with test plans and program milestones.
   - Interviews and hires engineers, building and scaling the team to project needs; unblocks work and helps the team technically.
   - Hands-on: GNSS fitness and drive tests, build flashing, smoke testing, log processing and post-analysis; NovAtel Inertial Explorer and NovAtel GNSS equipment.
-- u-blox, Finland, April 2023 – May 2024 (GNSS receiver firmware). Accountable for releasing the GNSS firmware (title: Platform Test Lead, managing the GNSS firmware releases; never call the title "Release Manager"):
+- u-blox, Finland, April 2023 – May 2024 (GNSS receiver firmware). Accountable for releasing the GNSS firmware (title: Platform Test Lead; never call the title "Release Manager"):
   - Owned the end-to-end GNSS firmware release program (release planning, test plan definition, lab execution, sanity validation, release notes) leading up to 25 team members across development, test and product.
   - Single point of accountability between development, test and product teams for release-readiness decisions.
   - Optimized release processes and paid down technical debt, improving release predictability and cycle time.
   - Drove the test cycles and test plans, tested in the lab, and created Spirent simulator test scenarios; led GNSS data collection and log analysis.
   - A lot of hands-on work on top of managing the releases.
-- Intel, Hillsboro, Oregon, July 2020 – March 2023. Led the system debug team that triaged and addressed CI and customer bugs, and ran the driver quality and triage program (title, only if asked: Quality Program Manager / Triage Lead). Drove quality across multiple platform programs: pre-silicon, post-silicon and derivative platforms:
+- Intel, Hillsboro, Oregon, July 2020 – March 2023. Led the system debug team that triaged and addressed CI and customer bugs, and ran the driver quality and triage program (title, only if asked: Quality Program Manager). Drove quality across multiple platform programs: pre-silicon, post-silicon and derivative platforms:
   - Prepared the program charter, goals and vision.
   - Led the driver triage and quality program with up to 50 team members (engineers, PMs, engineering managers and validation engineers); defined its vision, objectives and milestones.
   - Built metrics and dashboards on driver quality and triage performance, enabling data-driven prioritization.
