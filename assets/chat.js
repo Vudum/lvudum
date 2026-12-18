@@ -20,9 +20,9 @@
   // ---------- Offline answers (used when the AI endpoint is unavailable). Written as Lakshmi. ----------
   var KB = [
     { k: ['today', 'current', 'now', 'apple', 'osi', 'job', 'lead', 'connectivity'],
-      a: "I'm a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025):\n• I lead up to 20 OSI engineers who validate the GNSS system on iOS\n• I built Python + Claude automation that checks test data and setups, cutting manual review and catching issues manual checks miss" },
+      a: "I'm a Lead Connectivity Engineer at OSI Engineering, working for Apple in Austin, Texas (since April 2025):\n• I lead the OSI engineers who validate the GNSS system on iOS\n• I built Python + Claude automation that checks test data and setups, cutting manual review and catching issues manual checks miss" },
     { k: ['leadership', 'leader', 'leading', 'team', 'manage people', 'independen', 'strength'],
-      a: "I have 8 years in leadership roles, mostly running programs:\n• Apple (via OSI): I lead a team of up to 20 OSI engineers who validate GNSS on iOS\n• u-blox: I led GNSS firmware releases with up to 25 team members\n• Intel: I led a driver triage and quality program with up to 50 team members, with metrics and dashboards\nI'm PMP, PSM and PSPO certified." },
+      a: "I have 8 years in leadership roles, mostly running programs:\n• Apple (via OSI): I lead the OSI engineers who validate GNSS on iOS\n• u-blox: I led GNSS firmware releases with up to 25 team members\n• Intel: I led a driver triage and quality program with up to 50 team members, with metrics and dashboards\nI'm PMP, PSM and PSPO certified." },
     { k: ['gnss', 'gps', 'location', 'u-blox', 'ublox', 'spirent', 'novatel', 'firmware'],
       a: "GNSS is one of my core strengths. At u-blox in Finland (2023–2024) I led GNSS firmware releases with up to 25 team members, building Spirent simulator scenarios and analysing GNSS logs. Today I continue that work for Apple, leading GNSS fitness and drive testing on iOS." },
     { k: ['ai', 'agent', 'tool', 'claude', 'llm', 'chatbot', 'rag', 'mcp', 'scrum simu', 'aiscrum'],
@@ -50,7 +50,7 @@
     { k: ['contact', 'email', 'reach', 'linkedin', 'talk', 'call'],
       a: "The easiest way to reach me is the Contact page (lvudum.com/contact.html), or LinkedIn: linkedin.com/in/lakshminarayana-vudum-75709288" },
     { k: ['experience', 'background', 'career', 'years', 'who', 'about', 'summary'],
-      a: "I'm a program and product leader with 8 years in leadership roles: releases with up to 25 team members at u-blox, a quality program with up to 50 team members at Intel, and now a team of up to 20 OSI engineers validating GNSS on iOS for Apple. I'm PMP-certified with two master's degrees, and I ship my own AI products end to end." }
+      a: "I'm a program and product leader with 8 years in leadership roles: releases with up to 25 team members at u-blox, a quality program with up to 50 team members at Intel, and now leading the OSI engineers validating GNSS on iOS for Apple. I'm PMP-certified with two master's degrees, and I ship my own AI products end to end." }
   ];
 
   function offlineAnswer(q) {
