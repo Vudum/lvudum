@@ -13,7 +13,6 @@ Portfolio of Lakshminarayana Vudum, with an AI assistant that answers visitors' 
 
 Open https://lvudum.com/api/stats.php and sign in with `stats_password` from `public_html/api/config.php`.
 Signing in also stops that browser's own visits from being counted, so do it once on each of your devices.
-Use links such as `https://lvudum.com/?ref=acme` in applications to see which one was opened.
 Visits are kept for 13 months in `lvudum-stats/` in the cPanel home folder, outside public_html.
 
 ## Deploy on cPanel (first time)

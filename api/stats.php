@@ -65,7 +65,7 @@ function duration(int $s): string { return $s < 60 ? "{$s}s" : intdiv($s, 60) . 
 $days = (int)($_GET['days'] ?? 30);
 if (!in_array($days, [7, 30, 90, 365], true)) { $days = 30; }
 
-$people = []; $bots = []; $countries = []; $sources = [];
+$people = []; $bots = []; $countries = []; $sources = []; $views = 0;
 if ($in && $db) {
     $q = $db->prepare('SELECT v.*, n.cc, n.country, n.region, n.city, n.org FROM views v
                        LEFT JOIN nets n ON n.net = v.net WHERE v.ts > ? ORDER BY v.ts');
@@ -73,6 +73,7 @@ if ($in && $db) {
     foreach ($q as $r) {
         $kind = stats_kind((string)$r['org']);
         if ($kind === 'hosting') { $bots[$r['visitor']] = true; continue; }
+        $views++;
         $p = $people[$r['visitor']] ?? ['seconds' => 0, 'pages' => [], 'days' => [], 'source' => '', 'tag' => ''];
         $p['last'] = (int)$r['ts'];
         $p['seconds'] += (int)$r['seconds'];
@@ -171,7 +172,7 @@ function bars(array $rows): void {
   </div>
   <?php if ($error): ?><p class="err" role="alert"><?= h($error) ?></p><?php endif ?>
   <div class="tiles">
-    <div class="card"><b><?= count($people) ?></b><span>unique visitors</span></div>
+    <div class="card"><b><?= count($people) ?></b><span>unique visitors, <?= $views ?> page views</span></div>
     <div class="card"><b><?= $known ?></b><span>countries</span></div>
     <div class="card"><b><?= $companies ?></b><span>from a possible company network</span></div>
     <div class="card"><b><?= $returning ?></b><span>came back another day</span></div>
@@ -201,10 +202,6 @@ function bars(array $rows): void {
     </table></div>
     <?php endif ?>
     <p class="mute">Left out: <?= count($bots) ?> from server-hosting networks, which are almost always bots. Network labels are a best guess from the network owner's name.</p>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <h2>Know which employer looked</h2>
-    <p class="mute">Use a different link in each application, for example <code>https://lvudum.com/?ref=acme</code>. When someone opens it, "acme" appears in the table.</p>
   </div>
   <?php if (!$local): ?><script>try { localStorage.setItem('lv_owner', '1'); } catch (e) {}</script><?php endif ?>
 <?php endif ?>
