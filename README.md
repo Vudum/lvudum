@@ -7,6 +7,14 @@ Portfolio of Lakshminarayana Vudum, with an AI assistant that answers visitors' 
 - `assets/chat.js`: chat widget. Uses the AI when `api/chat.php` works, otherwise built-in quick answers
 - `api/chat.php`: calls the Claude API; key in `api/config.php` (not in Git), rate-limited
 - `api/profile.php`: the facts the assistant may use. **Edit this when your experience changes.**
+- `api/visit.php`, `api/stats.php`, `api/stats-db.php`: visitor count and its private report (see below)
+
+## Visitors
+
+Open https://lvudum.com/api/stats.php and sign in with `stats_password` from `public_html/api/config.php`.
+Signing in also stops that browser's own visits from being counted, so do it once on each of your devices.
+Use links such as `https://lvudum.com/?ref=acme` in applications to see which one was opened.
+Visits are kept for 13 months in `lvudum-stats/` in the cPanel home folder, outside public_html.
 
 ## Deploy on cPanel (first time)
 

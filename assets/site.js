@@ -1,4 +1,4 @@
-/* lvudum.com — shared page behaviour: menu, reveal, project filter, contact form */
+/* lvudum.com — shared page behaviour: menu, reveal, project filter, contact form, visitor count */
 (function () {
   'use strict';
 
@@ -72,4 +72,45 @@
       finally { sbtn.disabled = false; sbtn.textContent = orig; }
     });
   }
+
+  // Visitor count (api/visit.php, report at api/stats.php). A view is sent only after 5 seconds
+  // in view plus a real movement, tap, scroll or key press, so bots and bounces are left out.
+  (function () {
+    var visitor, source = '', tag = '';
+    function newId() {
+      return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }
+    try {
+      if (navigator.webdriver || localStorage.getItem('lv_owner')) return;   // automation, or the site owner
+      visitor = localStorage.getItem('lv_visitor');
+      if (!visitor) { visitor = newId(); localStorage.setItem('lv_visitor', visitor); }
+      // Remember how this visit started while they move between pages.
+      var q = new URLSearchParams(location.search);
+      tag = q.get('ref') || q.get('utm_source') || sessionStorage.getItem('lv_tag') || '';
+      if (document.referrer) {
+        var host = new URL(document.referrer).hostname;
+        if (host !== location.hostname) source = host;
+      }
+      source = source || sessionStorage.getItem('lv_source') || '';
+      sessionStorage.setItem('lv_tag', tag); sessionStorage.setItem('lv_source', source);
+    } catch (e) { return; }   // storage blocked: don't guess
+
+    var page = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+    var id = newId(), seconds = 0, active = false, sent = 0;
+    function send() {
+      if (!active || seconds < 5 || seconds === sent) return;
+      sent = seconds;
+      navigator.sendBeacon('/api/visit.php', JSON.stringify({ id: id, visitor: visitor, page: page, seconds: seconds, source: source, tag: tag }));
+    }
+    ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) {
+      window.addEventListener(t, function (e) { if (e.isTrusted) active = true; }, { passive: true });
+    });
+    setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      seconds++;
+      if (!sent) send();
+    }, 1000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') send(); });
+    window.addEventListener('pagehide', send);
+  })();
 })();

@@ -1,5 +1,5 @@
-# Only chat.php is meant to be called from the web.
-<FilesMatch "^(config|config\.sample|profile)\.php$">
+# Only chat.php, visit.php and stats.php are meant to be called from the web.
+<FilesMatch "^(config|config\.sample|profile|stats-db)\.php$">
   Require all denied
 </FilesMatch>
 Options -Indexes

@@ -8,4 +8,4 @@ deployment:
     - /bin/cp index.html projects.html experience.html education.html contact.html $DEPLOYPATH/
     - /bin/mkdir -p $DEPLOYPATH/assets $DEPLOYPATH/api
     - /bin/cp assets/lv.jpg assets/chat.js assets/site.css assets/site.js $DEPLOYPATH/assets/
-    - /bin/cp api/chat.php api/profile.php api/config.sample.php api/.htaccess $DEPLOYPATH/api/
+    - /bin/cp api/chat.php api/visit.php api/stats.php api/stats-db.php api/profile.php api/config.sample.php api/.htaccess $DEPLOYPATH/api/

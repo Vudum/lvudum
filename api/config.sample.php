@@ -13,6 +13,9 @@ return [
     'per_ip_per_hour' => 20,   // questions one visitor can ask per hour
     'daily_max'       => 300,  // questions per day for the whole site
 
+    // Password for your private visitor report at /api/stats.php. Use a long one.
+    'stats_password' => '',
+
     // Sites allowed to call this endpoint.
     'allowed_hosts' => ['lvudum.com', 'www.lvudum.com'],
 ];
